@@ -1,0 +1,23 @@
+<div class="auth-page">
+  <div class="auth-page-side">
+    <div class="auth-page-side-in">
+      <img src="assets/logo.svg" alt="Рукавичка" class="auth-page-side-logo">
+      <div class="auth-page-side-name">Рукавичка</div>
+      <div class="auth-page-side-text">Спортивний клуб з боксу<br>Система обліку клубу</div>
+    </div>
+  </div>
+  <div class="auth-page-form">
+    <div class="auth-page-wrap">
+      <div class="auth-page-logo-mob">
+        <img src="assets/logo.svg" alt="Рукавичка">
+      </div>
+      <h1 class="auth-page-ttl">Вхід до системи</h1>
+      <app-login (sendLoadingState)="checkPreloader($event)"></app-login>
+      @if (preloader) {
+        <div class="auth-page-preloader">
+          <div class="spinner"></div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

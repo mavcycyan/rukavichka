@@ -7,12 +7,21 @@ import localeUk from '@angular/common/locales/uk';
 
 import {AppRoutingModule} from './app-routing.module';
 import {AppComponent} from './app.component';
+import {AuthInterceptor} from "./interceptors/auth.interceptor";
+import {AuthPageComponent} from './layouts/auth-page/auth-page.component';
+import {MainPageComponent} from './layouts/main-page/main-page.component';
+import {LoginComponent} from './components/auth-page/login/login.component';
+import {RolenamePipe} from './pipes/rolename/rolename.pipe';
 
 registerLocaleData(localeUk);
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    AuthPageComponent,
+    MainPageComponent,
+    LoginComponent,
+    RolenamePipe
   ],
   imports: [
     BrowserModule,
@@ -24,6 +33,7 @@ registerLocaleData(localeUk);
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({eventCoalescing: true}),
     provideHttpClient(withInterceptorsFromDi()),
+    {provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true},
     {provide: LOCALE_ID, useValue: 'uk'}
   ],
   bootstrap: [AppComponent]

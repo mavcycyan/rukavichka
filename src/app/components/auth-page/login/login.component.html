@@ -1,0 +1,30 @@
+<form [formGroup]="form" class="login-form" (ngSubmit)="onSubmit()">
+  <div class="login-form-bl">
+    <label for="login" class="login-form-bl-label">Логін</label>
+    <input id="login" type="text" class="login-form-bl-input" formControlName="login" autocomplete="username"
+           [class.invalid]="isSubmitted && form.controls['login'].invalid">
+  </div>
+  <div class="login-form-bl">
+    <label for="password" class="login-form-bl-label">Пароль</label>
+    <input id="password" type="password" class="login-form-bl-input" formControlName="password" autocomplete="current-password"
+           [class.invalid]="isSubmitted && form.controls['password'].invalid">
+  </div>
+  @if (error) {
+    <div class="login-form-error">{{ error }}</div>
+  }
+  <div class="login-form-btn">
+    <button type="submit">Увійти</button>
+  </div>
+</form>
+
+@if (showDemo) {
+  <div class="login-demo">
+    <div class="login-demo-ttl">Тестові акаунти</div>
+    @for (acc of demoAccounts; track acc.login) {
+      <button type="button" (click)="fillDemo(acc.login, acc.password)">
+        <span>{{ acc.role }}</span>
+        <code>{{ acc.login }} / {{ acc.password }}</code>
+      </button>
+    }
+  </div>
+}

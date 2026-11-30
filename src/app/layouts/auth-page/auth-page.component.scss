@@ -1,0 +1,76 @@
+@use 'variables' as *;
+
+.auth-page {
+  display: flex;
+  height: 100vh;
+  overflow: auto;
+  background: $color_main;
+  color: #fff;
+  &-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(214, 47, 60, .35), transparent 55%),
+      linear-gradient(160deg, #273049, #11151f);
+    @media screen and (max-width: $mob) {
+      display: none;
+    }
+    &-in {
+      text-align: center;
+    }
+    &-logo {
+      width: 180px;
+      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .4));
+    }
+    &-name {
+      font-family: $font_title;
+      font-size: 56px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 20px;
+    }
+    &-text {
+      color: rgba(255, 255, 255, .65);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  }
+  &-form {
+    width: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    @media screen and (max-width: $mob) {
+      width: 100%;
+      padding: 30px 20px;
+    }
+  }
+  &-wrap {
+    width: 100%;
+    max-width: 340px;
+    position: relative;
+  }
+  &-ttl {
+    font-size: 26px;
+    margin-bottom: 30px;
+  }
+  &-logo-mob {
+    display: none;
+    width: 90px;
+    margin: 0 auto 20px;
+    @media screen and (max-width: $mob) {
+      display: block;
+    }
+  }
+  &-preloader {
+    position: absolute;
+    inset: 0;
+    background: rgba(29, 36, 51, .7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

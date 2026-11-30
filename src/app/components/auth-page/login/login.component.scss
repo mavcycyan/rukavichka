@@ -1,0 +1,80 @@
+@use 'variables' as *;
+
+.login {
+  &-form {
+    &-bl {
+      margin-bottom: 18px;
+      &-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, .8);
+      }
+      &-input {
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, .2);
+        background: rgba(255, 255, 255, .06);
+        color: #fff;
+        padding: 12px;
+        border-radius: 6px;
+        &:focus {
+          outline: 0;
+          border-color: $color_accent;
+        }
+        &.invalid {
+          border-color: $color_accent;
+        }
+      }
+    }
+    &-error {
+      color: #ff8787;
+      margin-bottom: 15px;
+    }
+    &-btn button {
+      width: 100%;
+      background: $color_accent;
+      color: #fff;
+      border-radius: 6px;
+      padding: 13px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      transition: 0.3s;
+      &:hover {
+        background: $color_accent_hover;
+      }
+    }
+  }
+  &-demo {
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    padding-top: 20px;
+    &-ttl {
+      color: rgba(255, 255, 255, .6);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      background: none;
+      border: 0;
+      color: #fff;
+      padding: 6px 0;
+      cursor: pointer;
+      text-align: left;
+      code {
+        color: rgba(255, 255, 255, .55);
+      }
+      &:hover code {
+        color: #ff8787;
+      }
+    }
+  }
+}

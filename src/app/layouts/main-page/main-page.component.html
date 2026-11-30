@@ -1,0 +1,41 @@
+<div class="main-page">
+  <div class="main-page-container">
+    <div [ngClass]="{'main-page-menu': true, 'active': mobMenuState}">
+      <div class="main-page-mob_btn">
+        <button type="button" [ngClass]="{'active': mobMenuState}" (click)="mobMenuAction(!mobMenuState)">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <a [routerLink]="['/']" class="main-page-logo">
+        <img src="assets/logo.svg" alt="">
+        <span>Рукавичка</span>
+      </a>
+      <div class="main-page-name">
+        <div class="main-page-name-hi">Вітаю,</div>
+        <div class="main-page-name-val">{{ name }}</div>
+        <div class="main-page-name-role">{{ userType | rolename }}</div>
+      </div>
+      <nav class="main-page-url">
+        @for (item of menuItems; track item.text) {
+          <a [routerLink]="item.link" routerLinkActive="active" [routerLinkActiveOptions]="{exact: !!item.exact}" (click)="mobMenuAction(false)">
+            <i>{{ item.icon }}</i>{{ item.text }}
+          </a>
+        }
+        <button type="button" (click)="logout()"><i>🚪</i>Вийти з системи</button>
+      </nav>
+    </div>
+    <div class="main-page-wrap">
+      <router-outlet></router-outlet>
+      @if (preloader) {
+        <div class="main-page-preloader">
+          <div class="spinner"></div>
+        </div>
+      }
+    </div>
+  </div>
+  @if (toast) {
+    <div class="main-page-toast" animate.enter="fade-in" animate.leave="fade-out">{{ toast }}</div>
+  }
+</div>
