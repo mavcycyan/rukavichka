@@ -1,0 +1,125 @@
+<div class="main-page-wrap-in">
+  <a [routerLink]="id === null ? ['/', 'users'] : ['/', 'users', id]" class="back-link">&#8249; Назад</a>
+  <h1>{{ id === null ? 'Реєстрація користувача' : 'Редагування користувача' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="panel edit-user">
+    <div class="form-grid">
+      <div class="form-col">
+        <label class="form-label" for="name">П.І.Б. *</label>
+        <input id="name" class="form-control" formControlName="name" [class.invalid]="invalid('name')">
+      </div>
+      <div class="form-col">
+        <label class="form-label" for="role_id">Роль *</label>
+        <select id="role_id" class="form-control" formControlName="role_id">
+          @for (r of roles; track r.id) {
+            <option [ngValue]="r.id">{{ r.name }}</option>
+          }
+        </select>
+      </div>
+
+      @if (isStudent) {
+        <div class="form-col">
+          <label class="form-label" for="group_id">Група *</label>
+          <select id="group_id" class="form-control" formControlName="group_id" [class.invalid]="invalid('group_id')">
+            <option [ngValue]="null">— оберіть групу —</option>
+            @for (g of studentGroups; track g.id) {
+              <option [ngValue]="g.id">{{ g.name }} ({{ g.age }})</option>
+            }
+          </select>
+        </div>
+      }
+      @if (isStaff) {
+        <div class="form-col">
+          <label class="form-label" for="position">Посада</label>
+          <input id="position" class="form-control" formControlName="position" placeholder="Наприклад: Тренер старшої групи">
+        </div>
+      }
+      <div class="form-col">
+        <label class="form-label" for="start_date">{{ isStudent ? 'У клубі з' : 'Почав працювати' }}</label>
+        <input id="start_date" type="date" class="form-control" formControlName="start_date">
+      </div>
+
+      @if (hasAccess) {
+        <div class="form-section">Доступ до системи</div>
+        <div class="form-col">
+          <label class="form-label" for="login">Логін{{ isStudent ? '' : ' *' }}</label>
+          <input id="login" class="form-control" formControlName="login" autocomplete="off" [class.invalid]="invalid('login')">
+          @if (isStudent) {
+            <div class="form-hint">Залиште порожнім, якщо учню не потрібен вхід</div>
+          }
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="password">{{ id === null ? 'Пароль' : 'Новий пароль' }}{{ (id === null && !isStudent) ? ' *' : '' }}</label>
+          <input id="password" type="password" class="form-control" formControlName="password" autocomplete="new-password" [class.invalid]="invalid('password')">
+          <div class="form-hint">{{ id === null ? 'Мінімум 6 символів' : 'Залиште порожнім, щоб не змінювати' }}</div>
+        </div>
+      }
+
+      <div class="form-section">Контакти</div>
+      <div class="form-col">
+        <label class="form-label" for="birthday">Дата народження</label>
+        <input id="birthday" type="date" class="form-control" formControlName="birthday">
+      </div>
+      <div class="form-col">
+        <label class="form-label" for="phone">Телефон</label>
+        <input id="phone" type="tel" class="form-control" formControlName="phone" placeholder="+380 …">
+      </div>
+      <div class="form-col">
+        <label class="form-label" for="email">Email</label>
+        <input id="email" type="email" class="form-control" formControlName="email" [class.invalid]="invalid('email')">
+      </div>
+      <div class="form-col">
+        <label class="form-label" for="address">Адреса</label>
+        <input id="address" class="form-control" formControlName="address">
+      </div>
+
+      @if (isStudent) {
+        <div class="form-section">Батьки та оплата</div>
+        <div class="form-col">
+          <label class="form-label" for="parent_name">Батьки / опікуни</label>
+          <input id="parent_name" class="form-control" formControlName="parent_name">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="parent_phone">Телефон батьків</label>
+          <input id="parent_phone" type="tel" class="form-control" formControlName="parent_phone">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="monthly_fee">Індивідуальна абонплата, грн</label>
+          <input id="monthly_fee" type="number" min="0" class="form-control" formControlName="monthly_fee" [placeholder]="'як у групі: ' + groupFee">
+          <div class="form-hint">Порожньо — береться абонплата групи</div>
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="fee_note">Підстава пільги</label>
+          <input id="fee_note" class="form-control" formControlName="fee_note">
+        </div>
+      }
+
+      @if (isStaff) {
+        <div class="form-section">Зарплата, лікарняні та відпустка</div>
+        <div class="form-col">
+          <label class="form-label" for="salary">{{ id === null ? 'Зарплата, грн' : 'Нова зарплата, грн' }}</label>
+          <input id="salary" type="number" min="0" class="form-control" formControlName="salary">
+          @if (id !== null) {
+            <div class="form-hint">Діятиме з поточного місяця. Порожньо — без змін. Детальніше — на сторінці «Графік і зарплата»</div>
+          }
+        </div>
+        <div class="form-col"></div>
+        <div class="form-col">
+          <label class="form-label" for="sick">Лікарняних днів на рік</label>
+          <input id="sick" type="number" min="0" class="form-control" formControlName="sick_days_per_year">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="vacation">Днів відпустки на рік</label>
+          <input id="vacation" type="number" min="0" class="form-control" formControlName="vacation_days_per_year">
+        </div>
+      }
+    </div>
+
+    @if (error) {
+      <div class="form-error edit-user-error">{{ error }}</div>
+    }
+    <div class="form-btns">
+      <button type="submit" class="btn btn-primary" [disabled]="pending">{{ id === null ? 'Зареєструвати' : 'Зберегти зміни' }}</button>
+    </div>
+  </form>
+</div>

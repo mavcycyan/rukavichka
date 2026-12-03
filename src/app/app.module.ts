@@ -10,8 +10,14 @@ import {AppComponent} from './app.component';
 import {AuthInterceptor} from "./interceptors/auth.interceptor";
 import {AuthPageComponent} from './layouts/auth-page/auth-page.component';
 import {MainPageComponent} from './layouts/main-page/main-page.component';
+import {UsersPageComponent} from './layouts/main-page/users-page/users-page.component';
+import {UsersCardPageComponent} from './layouts/main-page/users-page/users-card-page/users-card-page.component';
+import {GroupsPageComponent} from './layouts/main-page/groups-page/groups-page.component';
+import {EditUserPageComponent} from './layouts/edit-page/edit-user-page/edit-user-page.component';
 import {LoginComponent} from './components/auth-page/login/login.component';
+import {TableComponent} from './components/global/table/table.component';
 import {RolenamePipe} from './pipes/rolename/rolename.pipe';
+import {MoneyPipe} from './pipes/money/money.pipe';
 
 registerLocaleData(localeUk);
 
@@ -20,8 +26,14 @@ registerLocaleData(localeUk);
     AppComponent,
     AuthPageComponent,
     MainPageComponent,
+    UsersPageComponent,
+    UsersCardPageComponent,
+    GroupsPageComponent,
+    EditUserPageComponent,
     LoginComponent,
-    RolenamePipe
+    TableComponent,
+    RolenamePipe,
+    MoneyPipe
   ],
   imports: [
     BrowserModule,

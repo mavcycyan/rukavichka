@@ -1,0 +1,34 @@
+@if (data.length > 0) {
+  <div [class]="['tablecom', tableClass]">
+    <table class="tablecom-tbl">
+      <thead>
+        <tr>
+          <th class="num">№</th>
+          @for (col of columns; track col.slug) {
+            <th [class]="col.slug">{{ col.name }}</th>
+          }
+          <th class="more"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of data; track item['id']; let i = $index) {
+          <tr [class.inactive]="item['inactive'] === 1" [routerLink]="[...linkBase, item['id']]">
+            <td class="num">{{ i + 1 }}</td>
+            @for (col of columns; track col.slug) {
+              <td [class]="col.slug">
+                @switch (col.type) {
+                  @case ('role_id') { {{ item[col.slug] | rolename }} }
+                  @case ('date') { {{ item[col.slug] | date:'dd.MM.yyyy' }} }
+                  @default { {{ item[col.slug] }} }
+                }
+              </td>
+            }
+            <td class="more"><span class="tablecom-arrow">&#8250;</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <div class="empty-state">{{ emptyText }}</div>
+}

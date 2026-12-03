@@ -1,0 +1,9 @@
+.users-inactive {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  input {
+    min-width: 0 !important;
+  }
+}

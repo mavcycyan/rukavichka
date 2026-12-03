@@ -1,0 +1,30 @@
+<div class="main-page-wrap-in">
+  <div class="page-top">
+    <h1>Користувачі</h1>
+  </div>
+
+  <div class="tabs">
+    @for (tab of roleTabs; track tab.name; let i = $index) {
+      <button type="button" [class.active]="activeTab === i" (click)="setTab(i)">{{ tab.name }}</button>
+    }
+  </div>
+
+  <div class="filters">
+    <input type="text" placeholder="Пошук за ім'ям…" [(ngModel)]="search" (ngModelChange)="getList()">
+    <select [(ngModel)]="groupId" (ngModelChange)="getList()">
+      <option [ngValue]="null">Усі групи</option>
+      @for (g of groups; track g.id) {
+        <option [ngValue]="g.id">{{ g.name }}</option>
+      }
+    </select>
+    <label class="users-inactive">
+      <input type="checkbox" [(ngModel)]="withInactive" (ngModelChange)="getList()"> показати неактивних
+    </label>
+  </div>
+
+  <app-table [data]="list" [columns]="tblColumns" [linkBase]="['/', 'users']" emptyText="Користувачів не знайдено"></app-table>
+
+  <div class="main-page-btn">
+    <a [routerLink]="['/', 'edit', 'user']">+ Додати користувача</a>
+  </div>
+</div>

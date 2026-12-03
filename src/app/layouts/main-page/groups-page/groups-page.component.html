@@ -1,0 +1,104 @@
+<div class="main-page-wrap-in">
+  <div class="page-top">
+    <h1>Групи</h1>
+  </div>
+
+  <div class="grp-grid">
+    @for (g of groups; track g.id) {
+      <div class="grp-card" [style.--grp-color]="g.color">
+        <div class="grp-card-head">
+          <div>
+            <div class="grp-card-name">{{ g.name }}</div>
+            <div class="grp-card-age">{{ g.type === 'staff' ? 'Співробітники клубу' : g.age }}</div>
+          </div>
+          <div class="grp-card-count">{{ g.members_count }}<small>{{ g.type === 'staff' ? 'осіб' : 'учнів' }}</small></div>
+        </div>
+        @if (g.type === 'students') {
+          <div class="grp-card-row">
+            <span class="text-muted">Розклад</span>
+            <span>
+              @for (d of g.schedule; track d) {<span class="badge">{{ dateHelper.weekdays[d - 1] }}</span> }
+              {{ g.time }}
+            </span>
+          </div>
+          <div class="grp-card-row">
+            <span class="text-muted">Тренер</span>
+            <span>{{ g.trainers_names || '—' }}</span>
+          </div>
+          <div class="grp-card-row">
+            <span class="text-muted">Абонплата</span>
+            <b>{{ g.monthly_fee | money }} грн</b>
+          </div>
+        }
+        <div class="grp-card-btns">
+          <a [routerLink]="['/', 'users']" [queryParams]="{group: g.id}" class="btn btn-light btn-sm">Учасники</a>
+          @if (g.type === 'students') {
+            <button type="button" class="btn btn-dark btn-sm" (click)="openModal(g)">Редагувати</button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="main-page-btn">
+    <button type="button" (click)="openModal()">+ Нова група</button>
+  </div>
+</div>
+
+@if (modal) {
+  <div class="modal" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="modal-overlay" (click)="modal = false"></div>
+    <div class="modal-wrap">
+      <button type="button" class="modal-close" (click)="modal = false">&times;</button>
+      <div class="modal-ttl">{{ editId === null ? 'Нова група' : edit.name }}</div>
+      <div class="form-grid">
+        <div class="form-col">
+          <label class="form-label" for="g-name">Назва</label>
+          <input id="g-name" class="form-control" [(ngModel)]="edit.name">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="g-age">Вік</label>
+          <input id="g-age" class="form-control" [(ngModel)]="edit.age" placeholder="12–15 років">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="g-fee">Абонплата, грн/міс.</label>
+          <input id="g-fee" type="number" min="0" class="form-control" [(ngModel)]="edit.monthly_fee">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="g-time">Час тренувань</label>
+          <input id="g-time" class="form-control" [(ngModel)]="edit.time" placeholder="17:00–18:30">
+        </div>
+        <div class="form-col full">
+          <label class="form-label">Дні тренувань</label>
+          <div class="grp-toggles">
+            @for (wd of dateHelper.weekdays; track wd; let i = $index) {
+              <button type="button" [class.active]="edit.schedule.includes(i + 1)" (click)="toggle(edit.schedule, i + 1)">{{ wd }}</button>
+            }
+          </div>
+        </div>
+        <div class="form-col full">
+          <label class="form-label">Тренери</label>
+          <div class="grp-toggles">
+            @for (t of trainers; track t.id) {
+              <button type="button" [class.active]="edit.trainer_ids.includes(t.id)" (click)="toggle(edit.trainer_ids, t.id)">{{ t.name }}</button>
+            }
+          </div>
+        </div>
+        <div class="form-col full">
+          <label class="form-label">Колір</label>
+          <div class="grp-colors">
+            @for (c of colors; track c) {
+              <button type="button" [style.background]="c" [class.active]="edit.color === c" (click)="edit.color = c"></button>
+            }
+          </div>
+        </div>
+      </div>
+      @if (error) {
+        <div class="form-error">{{ error }}</div>
+      }
+      <div class="form-btns">
+        <button type="button" class="btn btn-primary" [disabled]="modalPending" (click)="submit()">Зберегти</button>
+      </div>
+    </div>
+  </div>
+}

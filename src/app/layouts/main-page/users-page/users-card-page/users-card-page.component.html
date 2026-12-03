@@ -1,0 +1,79 @@
+<div class="main-page-wrap-in">
+  <a [routerLink]="['/', 'users']" class="back-link">&#8249; Усі користувачі</a>
+
+  @if (user !== null) {
+    <div class="page-top">
+      <h1>{{ user.name }} @if (user.inactive === 1) { <span class="badge badge-red">неактивний</span> }</h1>
+      <div class="page-top-tools">
+        @if (user.role_id === 4) {
+          <a [routerLink]="['/', 'students', user.id]" class="btn btn-light">Картка учня</a>
+        }
+        @if (isStaff) {
+          <a [routerLink]="['/', 'calculations', 'staff', user.id]" class="btn btn-light">Графік і зарплата</a>
+        }
+        @if (canEdit) {
+          <button type="button" class="btn btn-light" (click)="toggleActivity()">{{ user.inactive === 1 ? 'Активувати' : 'Деактивувати' }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="panel ucard">
+      <div class="info_card">
+        <div class="info_card-row">
+          <div class="info_card-col">Роль</div>
+          <div class="info_card-col">{{ user.role_id | rolename }}</div>
+        </div>
+        <div class="info_card-row">
+          <div class="info_card-col">Група</div>
+          <div class="info_card-col">{{ group?.name ?? '—' }}</div>
+        </div>
+        @if (user.position) {
+          <div class="info_card-row">
+            <div class="info_card-col">Посада</div>
+            <div class="info_card-col">{{ user.position }}</div>
+          </div>
+        }
+        <div class="info_card-row">
+          <div class="info_card-col">Логін</div>
+          <div class="info_card-col">{{ user.login || 'без доступу до системи' }}</div>
+        </div>
+        <div class="info_card-row">
+          <div class="info_card-col">Дата народження</div>
+          <div class="info_card-col">{{ user.birthday | date:'dd.MM.yyyy' }}</div>
+        </div>
+        <div class="info_card-row">
+          <div class="info_card-col">Телефон</div>
+          <div class="info_card-col">{{ user.phone }}</div>
+        </div>
+        @if (user.email) {
+          <div class="info_card-row">
+            <div class="info_card-col">Email</div>
+            <div class="info_card-col">{{ user.email }}</div>
+          </div>
+        }
+        <div class="info_card-row">
+          <div class="info_card-col">Адреса</div>
+          <div class="info_card-col">{{ user.address || '—' }}</div>
+        </div>
+        @if (user.start_date) {
+          <div class="info_card-row">
+            <div class="info_card-col">{{ user.role_id === 4 ? 'У клубі з' : 'Почав працювати' }}</div>
+            <div class="info_card-col">{{ user.start_date | date:'dd.MM.yyyy' }}</div>
+          </div>
+        }
+        @if (user.parent_name) {
+          <div class="info_card-row">
+            <div class="info_card-col">Батьки</div>
+            <div class="info_card-col">{{ user.parent_name }}, {{ user.parent_phone }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (canEdit) {
+      <div class="main-page-btn">
+        <a [routerLink]="['/', 'edit', 'user', user.id]">Редагувати користувача</a>
+      </div>
+    }
+  }
+</div>

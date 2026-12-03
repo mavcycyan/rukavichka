@@ -1,0 +1,50 @@
+@use 'variables' as *;
+
+.tablecom {
+  overflow: auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(29, 36, 51, .08);
+  &-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: $color_main;
+      color: #fff;
+      font-weight: 600;
+    }
+    tbody tr {
+      cursor: pointer;
+      transition: .2s;
+      &:nth-child(2n) td {
+        background: #faf8f4;
+      }
+      &:hover td {
+        background: #fdecee;
+      }
+      &.inactive td {
+        color: #a2a2a2;
+      }
+    }
+    td {
+      border-bottom: 1px solid $color_bg;
+    }
+    .num {
+      width: 50px;
+      color: $color_muted;
+    }
+    .more {
+      width: 40px;
+      text-align: center;
+    }
+  }
+  &-arrow {
+    font-size: 22px;
+    color: $color_accent;
+  }
+}
