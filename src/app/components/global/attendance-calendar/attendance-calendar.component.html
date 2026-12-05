@@ -1,0 +1,99 @@
+<div class="acal">
+  <div class="acal-top">
+    <div class="switcher">
+      <button type="button" (click)="shift(-1)" title="Попередній місяць">&#8249;</button>
+      <div class="switcher-val">{{ title }}</div>
+      <button type="button" (click)="shift(1)" title="Наступний місяць">&#8250;</button>
+    </div>
+    <div class="acal-stats">
+      <span class="badge badge-green">Відвідав: {{ stats.present }}</span>
+      @if (mode === 'simple') {
+        <span class="badge">Пропустив: {{ stats.absent + stats.absent_no_reason }}</span>
+      } @else {
+        <span class="badge">Відсутній: {{ stats.absent }}</span>
+        <span class="badge badge-red">Без причини: {{ stats.absent_no_reason }}</span>
+      }
+    </div>
+  </div>
+
+  <div [class]="{'acal-grid': true, 'loading': loading}">
+    @for (wd of dateHelper.weekdays; track wd) {
+      <div class="acal-head">{{ wd }}</div>
+    }
+    @for (week of weeks; track $index) {
+      @for (day of week; track $index) {
+        @if (day === null) {
+          <div class="acal-empty"></div>
+        } @else {
+          <button type="button" [ngClass]="cellClass(day)" [title]="dayTitle(day)" (click)="openDay(day)">
+            <span class="acal-day-num">{{ day.day }}</span>
+            @if (records[day.date]?.note && mode === 'edit') {
+              <span class="acal-day-note">&#9733;</span>
+            }
+            @if (day.holiday !== null) {
+              <span class="acal-day-hol">{{ day.holiday.name }}</span>
+            }
+          </button>
+        }
+      }
+    }
+  </div>
+
+  <div class="legend">
+    @if (mode === 'simple') {
+      <span class="legend-item"><i class="st-green"></i>Ходив</span>
+      <span class="legend-item"><i class="st-gray"></i>Не ходив</span>
+    } @else {
+      <span class="legend-item"><i class="st-green"></i>Був</span>
+      <span class="legend-item"><i class="st-gray"></i>Відсутній</span>
+      <span class="legend-item"><i class="st-red"></i>Відсутній без причини</span>
+      <span class="legend-item"><i class="legend-training"></i>Тренування без відмітки</span>
+    }
+    <span class="legend-item"><i class="st-blue"></i>Свято</span>
+  </div>
+</div>
+
+@if (modal && modalDay !== null) {
+  <div class="modal" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="modal-overlay" (click)="closeModal()"></div>
+    <div class="modal-wrap">
+      <button type="button" class="modal-close" (click)="closeModal()">&times;</button>
+      <div class="modal-ttl">{{ modalDay.date | date:'dd.MM.yyyy' }}, {{ dateHelper.weekdays[modalDay.weekday - 1] }}</div>
+      <div class="modal-subttl">
+        @if (modalDay.holiday !== null) {
+          <span class="badge st-blue">{{ modalDay.holiday.name }}</span>
+        }
+        @if (!isTrainingDay(modalDay)) {
+          <span class="text-muted"> За розкладом групи тренування немає</span>
+        }
+      </div>
+
+      <div class="acal-modal-btns">
+        @for (s of statuses; track s.slug) {
+          <button type="button" [ngClass]="['acal-modal-btn', s.cls, (modalStatus === s.slug) ? 'active' : '']" (click)="modalStatus = s.slug">{{ s.name }}</button>
+        }
+      </div>
+
+      @if (modalStatus === 'absent_no_reason') {
+        <div class="notice notice-danger acal-call">
+          <div>
+            <div class="notice-ttl">Пропуск без причини</div>
+            <div>Зателефонуйте батькам@if (parentPhone) { — <a [href]="'tel:' + parentPhone">{{ parentPhone }}</a>}, за потреби — викличте учня або зверніться до директора.</div>
+          </div>
+        </div>
+      }
+
+      <div class="form-col">
+        <label class="form-label" for="acal-note">Примітка</label>
+        <textarea id="acal-note" class="form-control" [(ngModel)]="modalNote" placeholder="Наприклад: вперше чисто відпрацював серію на лапах"></textarea>
+      </div>
+
+      <div class="form-btns">
+        <button type="button" class="btn btn-primary" [disabled]="modalStatus === null || modalPending" (click)="save()">Зберегти</button>
+        @if (records[modalDay.date]) {
+          <button type="button" class="btn btn-danger" [disabled]="modalPending" (click)="save(null)">Зняти відмітку</button>
+        }
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,151 @@
+<div class="main-page-wrap-in">
+  <div class="page-top">
+    <h1>Оплати учнів</h1>
+    <div class="page-top-tools">
+      <div class="switcher">
+        <button type="button" (click)="changeYear(-1)">&#8249;</button>
+        <div class="switcher-val">{{ selectedYear }} рік</div>
+        <button type="button" (click)="changeYear(1)">&#8250;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pay-summary">
+    <div class="pay-summary-item">
+      <div class="pay-summary-val">{{ rows.length }}</div>
+      <div class="pay-summary-lbl">учнів у таблиці</div>
+    </div>
+    <div class="pay-summary-item">
+      <div class="pay-summary-val text-red">{{ debtorsCount }}</div>
+      <div class="pay-summary-lbl">мають заборгованість</div>
+    </div>
+    <div class="pay-summary-item">
+      <div class="pay-summary-val text-red">{{ totalDebt | money }} грн</div>
+      <div class="pay-summary-lbl">загальний борг за {{ selectedYear }}</div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <input type="text" placeholder="Пошук учня…" [(ngModel)]="search" (ngModelChange)="dataLoad()">
+    <select [(ngModel)]="groupId" (ngModelChange)="dataLoad(true)">
+      <option [ngValue]="null">Усі групи</option>
+      @for (g of groups; track g.id) {
+        <option [ngValue]="g.id">{{ g.name }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="pay-tbl-wrap" #tblWrap>
+    <table class="pay-tbl">
+      <thead>
+        <tr>
+          <th class="pay-tbl-name">Учень</th>
+          @for (m of dateHelper.months; track m; let i = $index) {
+            <th [class.current]="isCurrent(i + 1)">{{ m }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.student_id) {
+          <tr [class.inactive]="row.inactive === 1">
+            <td class="pay-tbl-name">
+              <button type="button" (click)="openStudent(row)">
+                <span class="pay-tbl-name-val">{{ row.name }}</span>
+                <span class="pay-tbl-name-group">
+                  {{ row.group_name }}
+                  @if (row.inactive === 1) { · не займається }
+                  @if (row.debt > 0) { · <b class="text-red">борг {{ row.debt | money }}</b> }
+                </span>
+              </button>
+            </td>
+            @for (cell of row.cells; track cell.month) {
+              @if (cell.state === 'none') {
+                <td class="pay-tbl-cell none">—</td>
+              } @else {
+                <td [ngClass]="{'pay-tbl-cell': true, 'current': isCurrent(cell.month), 'st-red': cell.state === 'red', 'st-yellow': cell.state === 'yellow', 'st-green': cell.state === 'green'}">
+                  <button type="button" (click)="openPay(row, cell)">{{ cell.paid }}/{{ cell.required }}</button>
+                </td>
+              }
+            }
+          </tr>
+        } @empty {
+          <tr><td [attr.colspan]="13" class="empty-state">Учнів не знайдено</td></tr>
+        }
+      </tbody>
+      @if (rows.length > 0) {
+        <tfoot>
+          <tr>
+            <td class="pay-tbl-name">Разом</td>
+            @for (m of dateHelper.months; track m; let i = $index) {
+              <td [class.current]="isCurrent(i + 1)">
+                @if (monthTotal(i).required > 0) {
+                  {{ monthTotal(i).paid | money }}<span class="text-muted">/{{ monthTotal(i).required | money }}</span>
+                }
+              </td>
+            }
+          </tr>
+        </tfoot>
+      }
+    </table>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item"><i class="st-green"></i>Сплачено повністю</span>
+    <span class="legend-item"><i class="st-yellow"></i>Сплачено частково</span>
+    <span class="legend-item"><i class="st-red"></i>Не сплачено</span>
+    <span class="legend-item"><i class="legend-future"></i>Місяць ще не настав</span>
+  </div>
+</div>
+
+@if (payModal && payCell !== null && payRow !== null) {
+  <div class="modal" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="modal-overlay" (click)="closePay()"></div>
+    <div class="modal-wrap">
+      <button type="button" class="modal-close" (click)="closePay()">&times;</button>
+      <div class="modal-ttl">{{ payRow.name }}</div>
+      <div class="modal-subttl">Оплата за {{ dateHelper.monthTitle(payCell.year, payCell.month) }}</div>
+      <form [formGroup]="form" (ngSubmit)="submitPay()" class="form-grid">
+        <div class="form-col">
+          <label class="form-label" for="paid">Здано, грн</label>
+          <input id="paid" type="number" min="0" class="form-control" formControlName="paid"
+                 [class.invalid]="form.controls['paid'].touched && form.controls['paid'].invalid">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="required">Потрібно здати, грн</label>
+          <input id="required" type="number" min="0" class="form-control" formControlName="required">
+        </div>
+        <div class="form-col full pay-quick">
+          <button type="button" class="btn btn-light btn-sm" (click)="setPaid(form.value.required)">Сплачено повністю</button>
+          <button type="button" class="btn btn-light btn-sm" (click)="setPaid(0)">Обнулити</button>
+        </div>
+        <div class="form-btns full">
+          <button type="submit" class="btn btn-primary" [disabled]="payModalPending">Зберегти</button>
+          <button type="button" class="btn btn-light" (click)="closePay()">Скасувати</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+@if (studentModal) {
+  <div class="modal" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="modal-overlay" (click)="closeStudent()"></div>
+    <div class="modal-wrap wide">
+      <button type="button" class="modal-close" (click)="closeStudent()">&times;</button>
+      @if (student !== null) {
+        <div class="modal-ttl">{{ student.name }}</div>
+        <div class="pay-student">
+          <div class="pay-student-info">
+            <app-student-info [student]="student" [group]="studentGroup"></app-student-info>
+          </div>
+          <div class="pay-student-cal">
+            <h2>Відвідування</h2>
+            <app-attendance-calendar [studentId]="student.id" [schedule]="studentGroup?.schedule ?? []" mode="simple"></app-attendance-calendar>
+          </div>
+        </div>
+      } @else {
+        <div class="empty-state"><div class="spinner" style="margin: 0 auto"></div></div>
+      }
+    </div>
+  </div>
+}

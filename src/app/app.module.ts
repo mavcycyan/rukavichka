@@ -13,9 +13,12 @@ import {MainPageComponent} from './layouts/main-page/main-page.component';
 import {UsersPageComponent} from './layouts/main-page/users-page/users-page.component';
 import {UsersCardPageComponent} from './layouts/main-page/users-page/users-card-page/users-card-page.component';
 import {GroupsPageComponent} from './layouts/main-page/groups-page/groups-page.component';
+import {StudentsPaymentsComponent} from './layouts/main-page/calculations/students-payments/students-payments.component';
 import {EditUserPageComponent} from './layouts/edit-page/edit-user-page/edit-user-page.component';
 import {LoginComponent} from './components/auth-page/login/login.component';
 import {TableComponent} from './components/global/table/table.component';
+import {AttendanceCalendarComponent} from './components/global/attendance-calendar/attendance-calendar.component';
+import {StudentInfoComponent} from './components/global/student-info/student-info.component';
 import {RolenamePipe} from './pipes/rolename/rolename.pipe';
 import {MoneyPipe} from './pipes/money/money.pipe';
 
@@ -29,9 +32,12 @@ registerLocaleData(localeUk);
     UsersPageComponent,
     UsersCardPageComponent,
     GroupsPageComponent,
+    StudentsPaymentsComponent,
     EditUserPageComponent,
     LoginComponent,
     TableComponent,
+    AttendanceCalendarComponent,
+    StudentInfoComponent,
     RolenamePipe,
     MoneyPipe
   ],

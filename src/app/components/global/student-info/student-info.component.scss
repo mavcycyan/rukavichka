@@ -1,0 +1,23 @@
+@use 'variables' as *;
+
+.sinfo {
+  &-group {
+    border-left: 4px solid $color_main;
+    background: $color_bg;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    &-name {
+      font-family: $font_title;
+      font-size: 18px;
+    }
+    &-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 13px;
+    }
+  }
+}

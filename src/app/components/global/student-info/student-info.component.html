@@ -1,0 +1,58 @@
+<div class="sinfo">
+  @if (group !== null) {
+    <div class="sinfo-group" [style.border-color]="group.color">
+      <div class="sinfo-group-name">{{ group.name }} <span class="text-muted">{{ group.age }}</span></div>
+      <div class="sinfo-group-meta">
+        @for (d of group.schedule; track d) {
+          <span class="badge">{{ dateHelper.weekdays[d - 1] }}</span>
+        }
+        <span class="text-muted">{{ group.time }}</span>
+      </div>
+      @if (group.trainers_names) {
+        <div class="sinfo-group-meta text-muted">Тренер: {{ group.trainers_names }}</div>
+      }
+    </div>
+  }
+  <div class="info_card">
+    <div class="info_card-row">
+      <div class="info_card-col">Дата народження</div>
+      <div class="info_card-col">
+        {{ student.birthday | date:'dd.MM.yyyy' }}
+        @if (dateHelper.age(student.birthday) !== null) {
+          <span class="text-muted">({{ dateHelper.age(student.birthday) }} р.)</span>
+        }
+      </div>
+    </div>
+    <div class="info_card-row">
+      <div class="info_card-col">Телефон</div>
+      <div class="info_card-col"><a [href]="'tel:' + student.phone">{{ student.phone }}</a></div>
+    </div>
+    @if (student.parent_name) {
+      <div class="info_card-row">
+        <div class="info_card-col">Батьки</div>
+        <div class="info_card-col">{{ student.parent_name }}</div>
+      </div>
+      <div class="info_card-row">
+        <div class="info_card-col">Телефон батьків</div>
+        <div class="info_card-col"><a [href]="'tel:' + student.parent_phone">{{ student.parent_phone }}</a></div>
+      </div>
+    }
+    <div class="info_card-row">
+      <div class="info_card-col">Адреса</div>
+      <div class="info_card-col">{{ student.address || '—' }}</div>
+    </div>
+    <div class="info_card-row">
+      <div class="info_card-col">У клубі з</div>
+      <div class="info_card-col">{{ student.start_date | date:'dd.MM.yyyy' }}</div>
+    </div>
+    <div class="info_card-row">
+      <div class="info_card-col">Абонплата</div>
+      <div class="info_card-col">
+        {{ fee | money }} грн / міс.
+        @if (student.fee_note) {
+          <span class="badge">{{ student.fee_note }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</div>
