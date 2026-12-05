@@ -7,6 +7,8 @@ import {MainPageComponent} from "./layouts/main-page/main-page.component";
 import {UsersPageComponent} from "./layouts/main-page/users-page/users-page.component";
 import {UsersCardPageComponent} from "./layouts/main-page/users-page/users-card-page/users-card-page.component";
 import {GroupsPageComponent} from "./layouts/main-page/groups-page/groups-page.component";
+import {StudentsPageComponent} from "./layouts/main-page/students/students-page/students-page.component";
+import {StudentCardPageComponent} from "./layouts/main-page/students/student-card-page/student-card-page.component";
 import {StudentsPaymentsComponent} from "./layouts/main-page/calculations/students-payments/students-payments.component";
 import {EditUserPageComponent} from "./layouts/edit-page/edit-user-page/edit-user-page.component";
 
@@ -16,6 +18,8 @@ const routes: Routes = [
       {path: 'users', component: UsersPageComponent, canActivate: [PermissionsGuard]},
       {path: 'users/:id', component: UsersCardPageComponent, canActivate: [PermissionsGuard]},
       {path: 'groups', component: GroupsPageComponent, canActivate: [PermissionsGuard]},
+      {path: 'students', component: StudentsPageComponent, canActivate: [PermissionsGuard]},
+      {path: 'students/:id', component: StudentCardPageComponent, canActivate: [PermissionsGuard]},
       {
         path: 'calculations', children: [
           {path: 'students', component: StudentsPaymentsComponent, canActivate: [PermissionsGuard]},

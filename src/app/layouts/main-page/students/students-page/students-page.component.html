@@ -1,0 +1,44 @@
+<div class="main-page-wrap-in">
+  <div class="page-top">
+    <h1>Учні</h1>
+  </div>
+
+  <div class="tabs">
+    <button type="button" [class.active]="groupId === null" (click)="groupId = null">Усі ({{ students.length }})</button>
+    @for (g of groups; track g.id) {
+      <button type="button" [class.active]="groupId === g.id" (click)="groupId = g.id">{{ g.name }} ({{ countInGroup(g.id) }})</button>
+    }
+  </div>
+
+  <div class="filters">
+    <input type="text" placeholder="Пошук учня…" [(ngModel)]="search">
+  </div>
+
+  <div class="stud-grid">
+    @for (s of filtered; track s.id) {
+      <a [routerLink]="[s.id]" class="stud-card" [style.border-top-color]="groupOf(s)?.color">
+        <div class="stud-card-top">
+          <div class="stud-card-avatar" [style.background]="groupOf(s)?.color">{{ s.name.charAt(0) }}</div>
+          <div>
+            <div class="stud-card-name">{{ s.name }}</div>
+            <div class="stud-card-group">{{ groupOf(s)?.name }} · {{ dateHelper.age(s.birthday) }} р.</div>
+          </div>
+        </div>
+        @if (s.trainer_notes) {
+          <div class="stud-card-notes">{{ s.trainer_notes }}</div>
+        }
+        <div class="stud-card-stats">
+          <span class="text-muted">За {{ monthTitle }}:</span>
+          <span class="badge badge-green" title="Був">{{ stat(s.id, 'present') }}</span>
+          <span class="badge" title="Відсутній">{{ stat(s.id, 'absent') }}</span>
+          <span [ngClass]="{'badge': true, 'badge-red': stat(s.id, 'absent_no_reason') > 0}" title="Без причини">{{ stat(s.id, 'absent_no_reason') }}</span>
+          @if (stat(s.id, 'absent_no_reason') > 0) {
+            <span class="stud-card-call">📞 зателефонувати батькам</span>
+          }
+        </div>
+      </a>
+    } @empty {
+      <div class="empty-state">Учнів не знайдено</div>
+    }
+  </div>
+</div>

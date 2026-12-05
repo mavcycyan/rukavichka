@@ -1,0 +1,45 @@
+<div class="main-page-wrap-in">
+  <a [routerLink]="['/', 'students']" class="back-link">&#8249; Усі учні</a>
+
+  @if (denied) {
+    <div class="notice notice-danger">
+      <div>
+        <div class="notice-ttl">Немає доступу</div>
+        <div>Учня не знайдено або він не входить до ваших груп.</div>
+      </div>
+    </div>
+  }
+
+  @if (student !== null) {
+    <div class="page-top">
+      <h1>{{ student.name }} @if (student.inactive === 1) { <span class="badge badge-red">не займається</span> }</h1>
+      @if (isManager) {
+        <a [routerLink]="['/', 'edit', 'user', student.id]" class="btn btn-light">Редагувати дані</a>
+      }
+    </div>
+
+    <div class="scard">
+      <div class="scard-left">
+        <div class="panel">
+          <h2>Дані учня</h2>
+          <app-student-info [student]="student" [group]="group"></app-student-info>
+        </div>
+        <div class="panel">
+          <h2>Примітки тренера</h2>
+          <div class="form-hint scard-hint">Вади, слабкі місця, нюанси щодо здоров'я, над чим працювати</div>
+          <textarea class="form-control scard-notes" [(ngModel)]="notes" placeholder="Наприклад: опускає ліву руку після джебу…"></textarea>
+          <div class="form-btns">
+            <button type="button" class="btn btn-primary" [disabled]="notesPending || notes === notesSaved" (click)="saveNotes()">Зберегти примітки</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel scard-right">
+        <h2>Відвідування</h2>
+        <app-attendance-calendar [studentId]="student.id"
+                                 [schedule]="group?.schedule ?? []"
+                                 [parentPhone]="student.parent_phone || student.phone"
+                                 mode="edit"></app-attendance-calendar>
+      </div>
+    </div>
+  }
+</div>
