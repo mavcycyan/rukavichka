@@ -1,0 +1,124 @@
+@use 'variables' as *;
+
+.staff-renew .notice-ttl {
+  font-size: 24px;
+  color: #e67700;
+}
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  @media screen and (max-width: 1200px) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media screen and (max-width: $mob) {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    margin-bottom: 0;
+  }
+  margin-bottom: 20px;
+}
+
+.staff-salary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  &-val {
+    font-family: $font_title;
+    font-size: 30px;
+    small {
+      font-family: $font_main;
+      font-size: 14px;
+      color: $color_muted;
+    }
+  }
+  &-form {
+    background: $color_bg;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+}
+
+.staff-history {
+  &-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed $color_border;
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+.staff-leave {
+  &-period {
+    font-size: 13px;
+    margin-bottom: 15px;
+  }
+  &-row {
+    margin-bottom: 18px;
+  }
+  &-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  &-bar {
+    height: 12px;
+    border-radius: 6px;
+    background: $color_bg;
+    overflow: hidden;
+    i {
+      display: block;
+      height: 100%;
+      border-radius: 6px;
+      transition: width .3s;
+    }
+  }
+}
+
+.staff-tbl-wrap {
+  overflow: auto;
+}
+.staff-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid $color_bg;
+    white-space: nowrap;
+  }
+  th {
+    background: $color_main;
+    color: #fff;
+    font-weight: 600;
+  }
+  &-month {
+    text-align: left !important;
+    font-weight: 700;
+  }
+  &-ded {
+    font-size: 11px;
+    color: $color_danger;
+  }
+  tr.fixed td {
+    background: #fafafa;
+  }
+  tr.current td {
+    background: #fff5f5;
+  }
+  tr.future td {
+    color: $color_muted;
+  }
+  tfoot td {
+    font-weight: 700;
+    border-top: 2px solid $color_main;
+  }
+}

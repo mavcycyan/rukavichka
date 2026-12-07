@@ -1,0 +1,198 @@
+<div class="main-page-wrap-in">
+  <a [routerLink]="['/', 'calculations', 'staff']" class="back-link">&#8249; Усі співробітники</a>
+
+  @if (card !== null) {
+    <div class="page-top">
+      <h1>{{ card.user.name }}</h1>
+      @if (isManager) {
+        <div class="page-top-tools">
+          <a [routerLink]="['/', 'edit', 'user', card.user.id]" class="btn btn-light">Редагувати дані</a>
+        </div>
+      }
+    </div>
+
+    @if (card.needs_leave_renewal) {
+      <div class="notice notice-warning staff-renew">
+        <div>
+          <div class="notice-ttl">⚠ ОНОВИТИ ЛІКАРНЯНІ ТА ВІДПУСКНІ</div>
+          <div>Розпочався новий робочий рік (з {{ card.work_year_start | date:'dd.MM.yyyy' }}). Останнє оновлення: {{ card.user.leave_renewed_at | date:'dd.MM.yyyy' }}.
+            Після оновлення буде {{ card.user.sick_days_per_year }} днів лікарняних і {{ card.user.vacation_days_per_year }} днів відпустки.</div>
+        </div>
+        <button type="button" class="btn btn-dark" (click)="renew()">Оновити зараз</button>
+      </div>
+    }
+
+    <div class="staff-grid">
+      <div class="panel">
+        <h2>Дані співробітника</h2>
+        <div class="info_card">
+          <div class="info_card-row">
+            <div class="info_card-col">Посада</div>
+            <div class="info_card-col">{{ card.user.position }}</div>
+          </div>
+          <div class="info_card-row">
+            <div class="info_card-col">Роль у системі</div>
+            <div class="info_card-col">{{ card.user.role_id | rolename }}</div>
+          </div>
+          <div class="info_card-row">
+            <div class="info_card-col">Почав працювати</div>
+            <div class="info_card-col">{{ card.user.start_date | date:'dd.MM.yyyy' }} <span class="text-muted">({{ experience }})</span></div>
+          </div>
+          <div class="info_card-row">
+            <div class="info_card-col">Дата народження</div>
+            <div class="info_card-col">{{ card.user.birthday | date:'dd.MM.yyyy' }}</div>
+          </div>
+          <div class="info_card-row">
+            <div class="info_card-col">Телефон</div>
+            <div class="info_card-col"><a [href]="'tel:' + card.user.phone">{{ card.user.phone }}</a></div>
+          </div>
+          @if (card.user.email) {
+            <div class="info_card-row">
+              <div class="info_card-col">Email</div>
+              <div class="info_card-col">{{ card.user.email }}</div>
+            </div>
+          }
+          <div class="info_card-row">
+            <div class="info_card-col">Адреса</div>
+            <div class="info_card-col">{{ card.user.address || '—' }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Зарплата</h2>
+        <div class="staff-salary">
+          <div class="staff-salary-val">{{ card.current_salary | money }} <small>грн / міс.</small></div>
+          @if (!salaryEdit) {
+            <button type="button" class="btn btn-light btn-sm" (click)="salaryEdit = true">Змінити</button>
+          }
+        </div>
+        @if (salaryEdit) {
+          <div class="staff-salary-form">
+            <div class="form-col">
+              <label class="form-label" for="salary">Нова зарплата, грн</label>
+              <input id="salary" type="number" min="0" class="form-control" [(ngModel)]="salaryAmount">
+            </div>
+            <div class="form-col">
+              <label class="form-label" for="salary_from">Діє з</label>
+              <select id="salary_from" class="form-control" [(ngModel)]="salaryFrom">
+                @for (o of salaryFromOptions; track o.value) {
+                  <option [value]="o.value">{{ o.name }}</option>
+                }
+              </select>
+              <div class="form-hint">Зарплата за попередні місяці вже зафіксована й не зміниться</div>
+            </div>
+            <div class="form-btns">
+              <button type="button" class="btn btn-primary" [disabled]="salaryPending" (click)="saveSalary()">Зберегти</button>
+              <button type="button" class="btn btn-light" (click)="salaryEdit = false">Скасувати</button>
+            </div>
+          </div>
+        }
+        <div class="staff-history">
+          <div class="form-label">Історія змін</div>
+          @for (h of history; track h.from) {
+            <div class="staff-history-row">
+              <span>з {{ monthFromKey(h.from) }}</span>
+              <b>{{ h.amount | money }} грн</b>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Лікарняні та відпустка</h2>
+        <div class="text-muted staff-leave-period">
+          Робочий рік з {{ card.work_year_start | date:'dd.MM.yyyy' }} · оновлено {{ card.user.leave_renewed_at | date:'dd.MM.yyyy' }}
+        </div>
+        <div class="staff-leave">
+          <div class="staff-leave-row">
+            <div class="staff-leave-top">
+              <span>Лікарняні</span>
+              <b [class.text-red]="(card.user.sick_days_left ?? 0) <= 0">{{ card.user.sick_days_left }} з {{ card.user.sick_days_per_year }} днів</b>
+            </div>
+            <div class="staff-leave-bar"><i class="st-yellow" [style.width.%]="percent(card.user.sick_days_left, card.user.sick_days_per_year)"></i></div>
+          </div>
+          <div class="staff-leave-row">
+            <div class="staff-leave-top">
+              <span>Відпустка</span>
+              <b [class.text-red]="(card.user.vacation_days_left ?? 0) <= 0">{{ card.user.vacation_days_left }} з {{ card.user.vacation_days_per_year }} днів</b>
+            </div>
+            <div class="staff-leave-bar"><i class="st-blue" [style.width.%]="percent(card.user.vacation_days_left, card.user.vacation_days_per_year)"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Графік</h2>
+      <app-staff-calendar [userId]="card.user.id"
+                          [absences]="card.absences"
+                          [sickLeft]="card.user.sick_days_left ?? 0"
+                          [vacationLeft]="card.user.vacation_days_left ?? 0"
+                          [startDate]="card.user.start_date ?? ''"
+                          (changed)="dataLoad()"></app-staff-calendar>
+    </div>
+
+    <div class="panel">
+      <div class="page-top">
+        <h2>Помісячна зарплата</h2>
+        <div class="switcher">
+          <button type="button" (click)="changeYear(-1)">&#8249;</button>
+          <div class="switcher-val">{{ selectedYear }} рік</div>
+          <button type="button" (click)="changeYear(1)">&#8250;</button>
+        </div>
+      </div>
+      <div class="staff-tbl-wrap">
+        <table class="staff-tbl">
+          <thead>
+            <tr>
+              <th>Місяць</th>
+              <th>Робочих днів</th>
+              <th>Відгули</th>
+              <th>Лікарняні</th>
+              <th>Відпустка</th>
+              <th>Очікувана</th>
+              <th>Фактична</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (cell of card.cells; track cell.month) {
+              <tr [ngClass]="cell.state">
+                <td class="staff-tbl-month">{{ dateHelper.months[cell.month - 1] }}</td>
+                @if (cell.state === 'none') {
+                  <td colspan="7" class="text-muted">ще не працював</td>
+                } @else {
+                  <td>{{ cell.working_days }}</td>
+                  <td>@if (cell.unpaid_days) { <span class="badge st-orange">{{ cell.unpaid_days }}</span> } @else { — }</td>
+                  <td>@if (cell.sick_days) { <span class="badge st-yellow">{{ cell.sick_days }}</span> } @else { — }</td>
+                  <td>@if (cell.vacation_days) { <span class="badge st-blue">{{ cell.vacation_days }}</span> } @else { — }</td>
+                  <td>{{ cell.expected | money }}</td>
+                  <td><b [class.text-red]="cell.actual < cell.expected">{{ cell.actual | money }}</b>
+                    @if (cell.actual < cell.expected) { <div class="staff-tbl-ded">−{{ cell.expected - cell.actual | money }}</div> }
+                  </td>
+                  <td>
+                    @switch (cell.state) {
+                      @case ('fixed') { <span class="badge">🔒 зафіксовано</span> }
+                      @case ('current') { <span class="badge badge-red">поточний</span> }
+                      @default { <span class="text-muted">прогноз</span> }
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>Разом</td>
+              <td colspan="4"></td>
+              <td>{{ yearTotal.expected | money }}</td>
+              <td><b>{{ yearTotal.actual | money }}</b></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  }
+</div>

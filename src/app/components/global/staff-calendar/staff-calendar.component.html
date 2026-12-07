@@ -1,0 +1,78 @@
+<div class="scal">
+  <div class="scal-top">
+    <div class="switcher">
+      <button type="button" (click)="shift(-1)">&#8249;</button>
+      <div class="switcher-val">{{ title }}</div>
+      <button type="button" (click)="shift(1)">&#8250;</button>
+    </div>
+    <div class="scal-stats">
+      <span class="badge st-orange">Відгули: {{ monthCounts.unpaid }}</span>
+      <span class="badge st-yellow">Лікарняні: {{ monthCounts.sick }}</span>
+      <span class="badge st-blue">Відпустка: {{ monthCounts.vacation }}</span>
+    </div>
+  </div>
+
+  <div class="scal-grid">
+    @for (wd of dateHelper.weekdays; track wd) {
+      <div class="scal-head">{{ wd }}</div>
+    }
+    @for (week of weeks; track $index) {
+      @for (day of week; track $index) {
+        @if (day === null) {
+          <div></div>
+        } @else {
+          <button type="button"
+                  [ngClass]="['scal-day', typeClass(day), isOff(day) ? 'off' : '', day.isToday ? 'today' : '']"
+                  [title]="day.holiday?.name ?? ''"
+                  (click)="openDay(day)">
+            <span class="scal-day-num">{{ day.day }}</span>
+            @if (map[day.date]) {
+              <span class="scal-day-type">{{ map[day.date] | absence }}</span>
+            } @else if (day.holiday !== null) {
+              <span class="scal-day-type hol">{{ day.holiday.name }}</span>
+            }
+          </button>
+        }
+      }
+    }
+  </div>
+  <div class="legend">
+    @for (t of types; track t.slug) {
+      <span class="legend-item"><i [class]="t.cls"></i>{{ t.name }}</span>
+    }
+    <span class="legend-item"><i class="legend-off"></i>Вихідний / свято</span>
+  </div>
+</div>
+
+@if (modal && modalDay !== null) {
+  <div class="modal" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="modal-overlay" (click)="closeModal()"></div>
+    <div class="modal-wrap">
+      <button type="button" class="modal-close" (click)="closeModal()">&times;</button>
+      <div class="modal-ttl">{{ modalDay.date | date:'dd.MM.yyyy' }}, {{ dateHelper.weekdays[modalDay.weekday - 1] }}</div>
+      <div class="modal-subttl">
+        Залишок: лікарняних <b>{{ sickLeft }}</b>, відпускних <b>{{ vacationLeft }}</b> днів
+      </div>
+      <div class="scal-btns">
+        @for (t of types; track t.slug) {
+          <button type="button" [ngClass]="['scal-btn', t.cls, modalType === t.slug ? 'active' : '']"
+                  [disabled]="modalPending || (t.slug === 'sick' && sickLeft <= 0 && modalType !== 'sick') || (t.slug === 'vacation' && vacationLeft <= 0 && modalType !== 'vacation')"
+                  (click)="save(t.slug)">
+            {{ t.name }}
+            @if (t.slug === 'sick') { <small>залишилось {{ sickLeft }}</small> }
+            @if (t.slug === 'vacation') { <small>залишилось {{ vacationLeft }}</small> }
+            @if (t.slug === 'unpaid') { <small>вираховується з зарплати</small> }
+          </button>
+        }
+      </div>
+      @if (modalError) {
+        <div class="form-error">{{ modalError }}</div>
+      }
+      @if (modalType !== null) {
+        <div class="form-btns">
+          <button type="button" class="btn btn-light" [disabled]="modalPending" (click)="save(null)">Звичайний робочий день (зняти відмітку)</button>
+        </div>
+      }
+    </div>
+  </div>
+}

@@ -10,6 +10,8 @@ import {GroupsPageComponent} from "./layouts/main-page/groups-page/groups-page.c
 import {StudentsPageComponent} from "./layouts/main-page/students/students-page/students-page.component";
 import {StudentCardPageComponent} from "./layouts/main-page/students/student-card-page/student-card-page.component";
 import {StudentsPaymentsComponent} from "./layouts/main-page/calculations/students-payments/students-payments.component";
+import {StaffSalariesComponent} from "./layouts/main-page/calculations/staff-salaries/staff-salaries.component";
+import {StaffCardPageComponent} from "./layouts/main-page/calculations/staff-card-page/staff-card-page.component";
 import {EditUserPageComponent} from "./layouts/edit-page/edit-user-page/edit-user-page.component";
 
 const routes: Routes = [
@@ -23,6 +25,8 @@ const routes: Routes = [
       {
         path: 'calculations', children: [
           {path: 'students', component: StudentsPaymentsComponent, canActivate: [PermissionsGuard]},
+          {path: 'staff', component: StaffSalariesComponent, canActivate: [PermissionsGuard]},
+          {path: 'staff/:id', component: StaffCardPageComponent, canActivate: [PermissionsGuard]},
           {path: '', redirectTo: 'students', pathMatch: 'full'},
         ]
       },

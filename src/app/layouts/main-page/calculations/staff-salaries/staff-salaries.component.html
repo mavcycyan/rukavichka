@@ -1,0 +1,101 @@
+<div class="main-page-wrap-in">
+  <div class="page-top">
+    <h1>Персонал і зарплати</h1>
+    <div class="page-top-tools">
+      <div class="switcher">
+        <button type="button" (click)="changeYear(-1)">&#8249;</button>
+        <div class="switcher-val">{{ selectedYear }} рік</div>
+        <button type="button" (click)="changeYear(1)">&#8250;</button>
+      </div>
+    </div>
+  </div>
+
+  @if (needRenewal.length > 0) {
+    <div class="notice notice-warning">
+      <div>
+        <div class="notice-ttl">⚠ Оновіть лікарняні та відпускні</div>
+        <div>Минув робочий рік, а залишки ще не оновлені:
+          @for (r of needRenewal; track r.user.id; let last = $last) {
+            <a [routerLink]="[r.user.id]">{{ r.user.name }}</a>@if (!last) {, }
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="filters">
+    <input type="text" placeholder="Пошук співробітника…" [(ngModel)]="search" (ngModelChange)="dataLoad()">
+  </div>
+
+  <div class="sal-tbl-wrap" #tblWrap>
+    <table class="sal-tbl">
+      <thead>
+        <tr>
+          <th class="sal-tbl-name">Співробітник</th>
+          <th>Лікарняні</th>
+          <th>Відпустка</th>
+          @for (m of dateHelper.months; track m; let i = $index) {
+            <th [class.current]="isCurrent(i + 1)">{{ m }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.user.id) {
+          <tr>
+            <td class="sal-tbl-name">
+              <a [routerLink]="[row.user.id]">
+                <span class="sal-tbl-name-val">{{ row.user.name }}</span>
+                <span class="sal-tbl-name-pos">{{ row.user.position }} · {{ row.current_salary | money }} грн</span>
+                @if (row.needs_leave_renewal) {
+                  <span class="badge badge-red">оновити лікарняні та відпускні</span>
+                }
+              </a>
+            </td>
+            <td class="sal-tbl-left" [class.text-red]="(row.user.sick_days_left ?? 0) <= 0">{{ row.user.sick_days_left }}/{{ row.user.sick_days_per_year }}</td>
+            <td class="sal-tbl-left" [class.text-red]="(row.user.vacation_days_left ?? 0) <= 0">{{ row.user.vacation_days_left }}/{{ row.user.vacation_days_per_year }}</td>
+            @for (cell of row.cells; track cell.month) {
+              <td [ngClass]="['sal-tbl-cell', cell.state, isCurrent(cell.month) ? 'current' : '']">
+                @if (cell.state === 'none') {
+                  —
+                } @else {
+                  <a [routerLink]="[row.user.id]" [queryParams]="{year: cell.year}" [title]="cell.state === 'fixed' ? 'Зафіксовано' : 'Залежить від поля «Зарплата»'">
+                    <span class="sal-tbl-cell-sum" [class.text-red]="cell.actual < cell.expected">{{ cell.actual | money }}</span>
+                    <span class="sal-tbl-cell-exp">/ {{ cell.expected | money }}</span>
+                    @if (cell.unpaid_days || cell.sick_days || cell.vacation_days) {
+                      <span class="sal-tbl-cell-tags">
+                        @if (cell.unpaid_days) { <i class="st-orange" title="Відгули за свій рахунок">В{{ cell.unpaid_days }}</i> }
+                        @if (cell.sick_days) { <i class="st-yellow" title="Лікарняні">Л{{ cell.sick_days }}</i> }
+                        @if (cell.vacation_days) { <i class="st-blue" title="Відпустка">О{{ cell.vacation_days }}</i> }
+                      </span>
+                    }
+                  </a>
+                }
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr><td colspan="15" class="empty-state">Співробітників не знайдено</td></tr>
+        }
+      </tbody>
+      @if (rows.length > 0) {
+        <tfoot>
+          <tr>
+            <td class="sal-tbl-name">Разом (факт / очікувано)</td>
+            <td></td>
+            <td></td>
+            @for (m of dateHelper.months; track m; let i = $index) {
+              <td>{{ monthTotal(i).actual | money }}<span class="text-muted"> / {{ monthTotal(i).expected | money }}</span></td>
+            }
+          </tr>
+        </tfoot>
+      }
+    </table>
+  </div>
+
+  <div class="legend">
+    <span class="legend-item">🔒 Минулі місяці зафіксовані, поточний і наступні — за полем «Зарплата»</span>
+    <span class="legend-item"><i class="st-orange"></i>В — відгул за свій рахунок (вираховується)</span>
+    <span class="legend-item"><i class="st-yellow"></i>Л — лікарняний</span>
+    <span class="legend-item"><i class="st-blue"></i>О — відпустка</span>
+  </div>
+</div>

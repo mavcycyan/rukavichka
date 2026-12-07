@@ -16,12 +16,16 @@ import {GroupsPageComponent} from './layouts/main-page/groups-page/groups-page.c
 import {StudentsPageComponent} from './layouts/main-page/students/students-page/students-page.component';
 import {StudentCardPageComponent} from './layouts/main-page/students/student-card-page/student-card-page.component';
 import {StudentsPaymentsComponent} from './layouts/main-page/calculations/students-payments/students-payments.component';
+import {StaffSalariesComponent} from './layouts/main-page/calculations/staff-salaries/staff-salaries.component';
+import {StaffCardPageComponent} from './layouts/main-page/calculations/staff-card-page/staff-card-page.component';
 import {EditUserPageComponent} from './layouts/edit-page/edit-user-page/edit-user-page.component';
 import {LoginComponent} from './components/auth-page/login/login.component';
 import {TableComponent} from './components/global/table/table.component';
 import {AttendanceCalendarComponent} from './components/global/attendance-calendar/attendance-calendar.component';
+import {StaffCalendarComponent} from './components/global/staff-calendar/staff-calendar.component';
 import {StudentInfoComponent} from './components/global/student-info/student-info.component';
 import {RolenamePipe} from './pipes/rolename/rolename.pipe';
+import {AbsencePipe} from './pipes/absence/absence.pipe';
 import {MoneyPipe} from './pipes/money/money.pipe';
 
 registerLocaleData(localeUk);
@@ -37,12 +41,16 @@ registerLocaleData(localeUk);
     StudentsPageComponent,
     StudentCardPageComponent,
     StudentsPaymentsComponent,
+    StaffSalariesComponent,
+    StaffCardPageComponent,
     EditUserPageComponent,
     LoginComponent,
     TableComponent,
     AttendanceCalendarComponent,
+    StaffCalendarComponent,
     StudentInfoComponent,
     RolenamePipe,
+    AbsencePipe,
     MoneyPipe
   ],
   imports: [
