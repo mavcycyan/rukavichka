@@ -1,0 +1,83 @@
+@use 'variables' as *;
+
+.invc-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  &-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(140deg, #2b3548, $color_main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+  }
+  h1 {
+    margin-bottom: 2px;
+  }
+}
+
+.invc-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.invc-tbl-wrap {
+  overflow: auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(29, 36, 51, .08);
+  margin-bottom: 60px;
+}
+
+.invc-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  th, td {
+    padding: 10px 15px;
+    text-align: left;
+    border-bottom: 1px solid $color_bg;
+    white-space: nowrap;
+  }
+  th {
+    background: $color_main;
+    color: #fff;
+    font-weight: 600;
+  }
+  tbody tr:hover td {
+    background: #faf8f4;
+  }
+  code {
+    background: $color_bg;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+}
+
+.invc-cond {
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.invc-actions {
+  text-align: right !important;
+  button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    &:hover {
+      background: $color_bg;
+    }
+  }
+}

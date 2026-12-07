@@ -1,0 +1,154 @@
+@use 'variables' as *;
+
+.inv-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+  &-item {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 20px;
+    box-shadow: 0 1px 3px rgba(29, 36, 51, .08);
+  }
+  &-val {
+    font-family: $font_title;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    i {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+  }
+  &-lbl {
+    color: $color_muted;
+    font-size: 13px;
+  }
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.inv-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  color: $color_text;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(29, 36, 51, .08);
+  transition: .2s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(29, 36, 51, .14);
+  }
+  &-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  &-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: linear-gradient(140deg, #2b3548, $color_main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  &-count {
+    font-family: $font_title;
+    font-size: 34px;
+    line-height: 1;
+    small {
+      font-size: 14px;
+      color: $color_muted;
+    }
+  }
+  &-name {
+    font-weight: 800;
+    font-size: 17px;
+    margin-top: 6px;
+  }
+  &-desc {
+    color: $color_muted;
+    font-size: 13px;
+    min-height: 18px;
+  }
+  &-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: $color_bg;
+    margin-top: 6px;
+  }
+  &-conds {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+  }
+  &-alert {
+    color: $color_danger;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  &-add {
+    border: 2px dashed $color_border;
+    background: transparent;
+    box-shadow: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: $color_muted;
+    font-weight: 700;
+    min-height: 200px;
+    span {
+      font-size: 40px;
+      line-height: 1;
+    }
+    &:hover {
+      border-color: $color_accent;
+      color: $color_accent;
+    }
+  }
+}
+
+.inv-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  button {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    border: 2px solid $color_border;
+    background: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    &.active {
+      border-color: $color_accent;
+      background: #fff5f5;
+    }
+  }
+}

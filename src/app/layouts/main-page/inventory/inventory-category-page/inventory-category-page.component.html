@@ -1,0 +1,116 @@
+<div class="main-page-wrap-in">
+  <a [routerLink]="['/', 'inventory']" class="back-link">&#8249; Увесь інвентар</a>
+
+  @if (category !== null) {
+    <div class="page-top">
+      <div class="invc-head">
+        <div class="invc-head-icon">{{ category.icon }}</div>
+        <div>
+          <h1>{{ category.name }}: {{ category.total }} шт.</h1>
+          <div class="text-muted">{{ category.description }}</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm" (click)="removeCategory()">Видалити категорію</button>
+    </div>
+
+    <div class="tabs">
+      <button type="button" [class.active]="conditionFilter === null" (click)="conditionFilter = null">Усі ({{ items.length }})</button>
+      @for (c of inventoryService.conditions; track c.slug) {
+        <button type="button" [class.active]="conditionFilter === c.slug" (click)="conditionFilter = c.slug">
+          <i [class]="'invc-dot st-' + c.color"></i>{{ c.name }} ({{ category.conditions?.[c.slug] ?? 0 }})
+        </button>
+      }
+    </div>
+
+    <div class="filters">
+      <input type="text" placeholder="Пошук за назвою, номером, виробником…" [(ngModel)]="search">
+    </div>
+
+    <div class="invc-tbl-wrap">
+      <table class="invc-tbl">
+        <thead>
+          <tr>
+            <th>№</th>
+            <th>Назва</th>
+            <th>Номер</th>
+            <th>Виробник</th>
+            <th>Стан</th>
+            <th>Примітка</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of filtered; track item.id; let i = $index) {
+            <tr>
+              <td class="text-muted">{{ i + 1 }}</td>
+              <td><b>{{ item.name }}</b></td>
+              <td><code>{{ item.number }}</code></td>
+              <td>{{ item.manufacturer }}</td>
+              <td>
+                <select [ngClass]="['invc-cond', 'st-' + conditionColor(item.condition)]"
+                        [ngModel]="item.condition" (ngModelChange)="changeCondition(item, $event)">
+                  @for (c of inventoryService.conditions; track c.slug) {
+                    <option [value]="c.slug">{{ c.name }}</option>
+                  }
+                </select>
+              </td>
+              <td class="text-muted">{{ item.note }}</td>
+              <td class="invc-actions">
+                <button type="button" title="Редагувати" (click)="openModal(item)">✎</button>
+                <button type="button" title="Видалити" (click)="remove(item)">🗑</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="empty-state">Нічого не знайдено</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="main-page-btn">
+      <button type="button" (click)="openModal()">+ Додати одиницю</button>
+    </div>
+  }
+</div>
+
+@if (modal) {
+  <div class="modal" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="modal-overlay" (click)="modal = false"></div>
+    <div class="modal-wrap">
+      <button type="button" class="modal-close" (click)="modal = false">&times;</button>
+      <div class="modal-ttl">{{ editId === null ? 'Нова одиниця інвентарю' : 'Редагування' }}</div>
+      <div class="modal-subttl">{{ category?.name }}</div>
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
+        <div class="form-col">
+          <label class="form-label" for="it-name">Назва</label>
+          <input id="it-name" class="form-control" formControlName="name"
+                 [class.invalid]="form.controls['name'].touched && form.controls['name'].invalid">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="it-number">Інвентарний номер</label>
+          <input id="it-number" class="form-control" formControlName="number"
+                 [class.invalid]="form.controls['number'].touched && form.controls['number'].invalid">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="it-man">Виробник</label>
+          <input id="it-man" class="form-control" formControlName="manufacturer">
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="it-cond">Стан</label>
+          <select id="it-cond" class="form-control" formControlName="condition">
+            @for (c of inventoryService.conditions; track c.slug) {
+              <option [value]="c.slug">{{ c.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-col full">
+          <label class="form-label" for="it-note">Примітка</label>
+          <input id="it-note" class="form-control" formControlName="note">
+        </div>
+        <div class="form-btns full">
+          <button type="submit" class="btn btn-primary" [disabled]="modalPending">Зберегти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

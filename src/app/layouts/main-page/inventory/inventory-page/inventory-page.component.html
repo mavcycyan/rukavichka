@@ -1,0 +1,82 @@
+<div class="main-page-wrap-in">
+  <div class="page-top">
+    <h1>Інвентар</h1>
+  </div>
+
+  <div class="inv-totals">
+    <div class="inv-totals-item">
+      <div class="inv-totals-val">{{ totals.all }}</div>
+      <div class="inv-totals-lbl">одиниць інвентарю</div>
+    </div>
+    @for (c of inventoryService.conditions; track c.slug) {
+      <div class="inv-totals-item">
+        <div class="inv-totals-val"><i [class]="'st-' + c.color"></i>{{ totals[c.slug] }}</div>
+        <div class="inv-totals-lbl">{{ c.name | lowercase }}</div>
+      </div>
+    }
+  </div>
+
+  <div class="inv-grid">
+    @for (cat of categories; track cat.id) {
+      <a [routerLink]="[cat.id]" class="inv-card">
+        <div class="inv-card-top">
+          <div class="inv-card-icon">{{ cat.icon }}</div>
+          <div class="inv-card-count">{{ cat.total }} <small>шт.</small></div>
+        </div>
+        <div class="inv-card-name">{{ cat.name }}</div>
+        <div class="inv-card-desc">{{ cat.description }}</div>
+        <div class="inv-card-bar">
+          @for (c of inventoryService.conditions; track c.slug) {
+            <i [class]="'st-' + c.color" [style.width.%]="share(cat, c.slug)" [title]="c.name + ': ' + (cat.conditions?.[c.slug] ?? 0)"></i>
+          }
+        </div>
+        <div class="inv-card-conds">
+          @for (c of inventoryService.conditions; track c.slug) {
+            @if (cat.conditions?.[c.slug]) {
+              <span [title]="c.name"><i [class]="'st-' + c.color"></i>{{ cat.conditions?.[c.slug] }}</span>
+            }
+          }
+        </div>
+        @if (cat.conditions?.replace) {
+          <div class="inv-card-alert">⚠ {{ cat.conditions?.replace }} потребує заміни</div>
+        }
+      </a>
+    }
+    <button type="button" class="inv-card inv-card-add" (click)="openModal()">
+      <span>+</span>
+      Нова категорія
+    </button>
+  </div>
+</div>
+
+@if (modal) {
+  <div class="modal" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="modal-overlay" (click)="modal = false"></div>
+    <div class="modal-wrap">
+      <button type="button" class="modal-close" (click)="modal = false">&times;</button>
+      <div class="modal-ttl">Нова категорія інвентарю</div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-col">
+          <label class="form-label" for="cat-name">Назва</label>
+          <input id="cat-name" class="form-control" formControlName="name" placeholder="Наприклад: Бинти боксерські"
+                 [class.invalid]="form.controls['name'].touched && form.controls['name'].invalid">
+        </div>
+        <div class="form-col">
+          <label class="form-label">Іконка</label>
+          <div class="inv-icons">
+            @for (icon of icons; track icon) {
+              <button type="button" [class.active]="form.value.icon === icon" (click)="form.controls['icon'].setValue(icon)">{{ icon }}</button>
+            }
+          </div>
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="cat-desc">Опис</label>
+          <input id="cat-desc" class="form-control" formControlName="description">
+        </div>
+        <div class="form-btns">
+          <button type="submit" class="btn btn-primary" [disabled]="modalPending">Створити</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

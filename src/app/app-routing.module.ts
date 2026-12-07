@@ -12,6 +12,8 @@ import {StudentCardPageComponent} from "./layouts/main-page/students/student-car
 import {StudentsPaymentsComponent} from "./layouts/main-page/calculations/students-payments/students-payments.component";
 import {StaffSalariesComponent} from "./layouts/main-page/calculations/staff-salaries/staff-salaries.component";
 import {StaffCardPageComponent} from "./layouts/main-page/calculations/staff-card-page/staff-card-page.component";
+import {InventoryPageComponent} from "./layouts/main-page/inventory/inventory-page/inventory-page.component";
+import {InventoryCategoryPageComponent} from "./layouts/main-page/inventory/inventory-category-page/inventory-category-page.component";
 import {EditUserPageComponent} from "./layouts/edit-page/edit-user-page/edit-user-page.component";
 
 const routes: Routes = [
@@ -30,6 +32,8 @@ const routes: Routes = [
           {path: '', redirectTo: 'students', pathMatch: 'full'},
         ]
       },
+      {path: 'inventory', component: InventoryPageComponent, canActivate: [PermissionsGuard]},
+      {path: 'inventory/:id', component: InventoryCategoryPageComponent, canActivate: [PermissionsGuard]},
       {
         path: 'edit', children: [
           {path: 'user', component: EditUserPageComponent, canActivate: [PermissionsGuard]},
