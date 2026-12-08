@@ -1,0 +1,126 @@
+<div class="main-page-wrap-in">
+  @if (loaded && userType !== 4) {
+    <div class="page-top">
+      <div>
+        <h1>Вітаю, {{ name }}!</h1>
+        <div class="text-muted">Сьогодні {{ today | date:'dd.MM.yyyy' }}, {{ dateHelper.weekdays[todayWeekday - 1] | lowercase }}</div>
+      </div>
+      @if (isMock) {
+        <button type="button" class="btn btn-light btn-sm" (click)="resetData()">↺ Скинути тестові дані</button>
+      }
+    </div>
+
+    @for (r of needRenewal; track r.user.id) {
+      <div class="notice notice-warning">
+        <div>
+          <div class="notice-ttl">⚠ Оновити лікарняні та відпускні</div>
+          <div>{{ r.user.name }} ({{ r.user.position }}) — розпочався новий робочий рік, залишки ще не оновлено.</div>
+        </div>
+        <a [routerLink]="['/', 'calculations', 'staff', r.user.id]" class="btn btn-dark">Перейти</a>
+      </div>
+    }
+
+    <div class="home-tiles">
+      <a [routerLink]="['/', 'students']" class="home-tile">
+        <div class="home-tile-ico">🥊</div>
+        <div class="home-tile-val">{{ studentsCount }}</div>
+        <div class="home-tile-lbl">учнів у {{ studentGroups.length }} групах</div>
+      </a>
+      <a [routerLink]="['/', 'calculations', 'students']" class="home-tile">
+        <div class="home-tile-ico">💳</div>
+        <div class="home-tile-val">{{ monthPercent }}%</div>
+        <div class="home-tile-lbl">оплат за {{ dateHelper.months[dateHelper.currentMonth() - 1] | lowercase }}: {{ monthPaid | money }} з {{ monthRequired | money }} грн</div>
+        <div class="home-tile-bar"><i [style.width.%]="monthPercent"></i></div>
+      </a>
+      <a [routerLink]="['/', 'calculations', 'students']" class="home-tile">
+        <div class="home-tile-ico">⏳</div>
+        <div class="home-tile-val text-red">{{ unpaidThisMonth }}</div>
+        <div class="home-tile-lbl">ще не сплатили (повністю) цього місяця</div>
+      </a>
+      <a [routerLink]="['/', 'calculations', 'staff']" class="home-tile">
+        <div class="home-tile-ico">📋</div>
+        <div class="home-tile-val">{{ staffRows.length }}</div>
+        <div class="home-tile-lbl">співробітників</div>
+      </a>
+    </div>
+
+    <div class="home-grid">
+      <div class="panel">
+        <h2>Тренування сьогодні</h2>
+        @for (g of todayGroups; track g.id) {
+          <div class="home-train" [style.border-color]="g.color">
+            <div>
+              <b>{{ g.name }}</b>&nbsp;<span class="text-muted">{{ g.age }}</span>
+              <div class="text-muted">{{ g.trainers_names }}</div>
+            </div>
+            <div class="home-train-time">{{ g.time }}</div>
+          </div>
+        } @empty {
+          <div class="text-muted">Сьогодні тренувань за розкладом немає</div>
+        }
+      </div>
+
+      <div class="panel">
+        <h2>Найбільші борги за рік</h2>
+        @for (r of topDebtors; track r.student_id) {
+          <div class="home-row">
+            <span>{{ r.name }} <span class="text-muted">· {{ r.group_name }}</span></span>
+            <b class="text-red">{{ r.debt | money }} грн</b>
+          </div>
+        } @empty {
+          <div class="text-muted">Боргів немає 🎉</div>
+        }
+      </div>
+
+      <div class="panel">
+        <h2>Інвентар: потребує уваги</h2>
+        @for (c of inventoryAlerts; track c.id) {
+          <a class="home-row home-row-link" [routerLink]="['/', 'inventory', c.id]">
+            <span>{{ c.icon }} {{ c.name }}</span>
+            <span class="home-row-badges">
+              @if (c.conditions?.replace) { <span class="badge st-red">заміна: {{ c.conditions?.replace }}</span> }
+              @if (c.conditions?.service) { <span class="badge st-orange">обслуговування: {{ c.conditions?.service }}</span> }
+            </span>
+          </a>
+        } @empty {
+          <div class="text-muted">Увесь інвентар у порядку</div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (loaded && userType === 4 && me !== null) {
+    <div class="page-top">
+      <h1>{{ me.name }}</h1>
+    </div>
+    @if (myDebt > 0) {
+      <div class="notice notice-danger">
+        <div>
+          <div class="notice-ttl">Заборгованість: {{ myDebt | money }} грн</div>
+          <div>Будь ласка, зверніться до бухгалтера клубу.</div>
+        </div>
+      </div>
+    }
+    <div class="home-student">
+      <div class="panel">
+        <h2>Мої дані</h2>
+        <app-student-info [student]="me" [group]="myGroup"></app-student-info>
+      </div>
+      <div class="panel">
+        <h2>Мої відвідування</h2>
+        <app-attendance-calendar [studentId]="me.id" [schedule]="myGroup?.schedule ?? []" mode="simple"></app-attendance-calendar>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Оплати за {{ dateHelper.currentYear() }} рік</h2>
+      <div class="home-pay">
+        @for (c of myPayments; track c.month) {
+          <div [ngClass]="['home-pay-cell', c.state !== 'none' && c.state !== 'future' ? 'st-' + c.state : '', c.state]">
+            <div class="home-pay-month">{{ dateHelper.monthsShort[c.month - 1] }}</div>
+            <div class="home-pay-sum">{{ c.state === 'none' ? '—' : c.paid + '/' + c.required }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

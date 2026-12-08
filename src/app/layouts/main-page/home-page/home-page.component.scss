@@ -1,0 +1,143 @@
+@use 'variables' as *;
+
+.home-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.home-tile {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  color: $color_text;
+  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(29, 36, 51, .08);
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(29, 36, 51, .12);
+  }
+  &-ico {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    font-size: 28px;
+    opacity: .85;
+  }
+  &-val {
+    font-family: $font_title;
+    font-size: 36px;
+    line-height: 1.1;
+  }
+  &-lbl {
+    color: $color_muted;
+    font-size: 13px;
+  }
+  &-bar {
+    height: 6px;
+    background: $color_bg;
+    border-radius: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+    i {
+      display: block;
+      height: 100%;
+      background: $color_status_green_dark;
+    }
+  }
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+  @media screen and (max-width: 1200px) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @media screen and (max-width: $mob) {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    margin-bottom: 0;
+  }
+}
+
+.home-train {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 4px solid $color_main;
+  background: $color_bg;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  &-time {
+    font-family: $font_title;
+    font-size: 18px;
+  }
+}
+
+.home-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid $color_bg;
+  &:last-child {
+    border-bottom: 0;
+  }
+  &-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  &-link {
+    color: $color_text;
+    text-decoration: none;
+    &:hover {
+      color: $color_accent;
+    }
+  }
+}
+
+.home-student {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+  align-items: start;
+  @media screen and (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-pay {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 6px;
+  @media screen and (max-width: $mob) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  &-cell {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 10px 4px;
+    text-align: center;
+    &.none, &.future {
+      color: $color_muted;
+    }
+  }
+  &-month {
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  &-sum {
+    font-weight: 800;
+  }
+}
