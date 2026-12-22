@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute, Params} from "@angular/router";
-import {Subscription} from "rxjs";
+import {finalize, Subscription} from "rxjs";
 import {StaffCardInterface, StaffCardInterfaceRequest} from "../../../../models/staff/staff.interface";
 import {SalaryHistoryInterface, UserInterfaceRequest} from "../../../../models/auth/user.interface";
 import {ApiResponseInterface} from "../../../../models/api/api-response.interface";
@@ -133,8 +133,8 @@ export class StaffCardPageComponent implements OnInit, OnDestroy {
     }
     this.salaryPending = true;
     this.userService.update(this.id, {salary: Number(this.salaryAmount), salary_from: this.salaryFrom})
+      .pipe(finalize(() => this.salaryPending = false))
       .subscribe((res: UserInterfaceRequest) => {
-        this.salaryPending = false;
         this.salaryEdit = false;
         this.mainService.showToast(res.message);
         this.dataLoad();

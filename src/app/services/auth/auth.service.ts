@@ -1,9 +1,11 @@
 import {Injectable} from '@angular/core';
+import {HttpClient} from "@angular/common/http";
 import {UrlSegment} from "@angular/router";
 import {map, Observable} from "rxjs";
 import {ResponseHttpLogin} from "../../models/auth/response.http.login.interface";
-import {RoleId, UserInterface} from "../../models/auth/user.interface";
-import {MockDbInterface, MockDbService} from "../mock/mock-db.service";
+import {RoleId} from "../../models/auth/user.interface";
+import {ApiDataResponseInterface} from "../../models/api/api-response.interface";
+import {globals} from "../../../globals/globals";
 
 const ROLE_SECTIONS: Record<number, string[]> = {
   1: ['users', 'groups', 'students', 'calculations', 'inventory', 'edit'],
@@ -23,29 +25,19 @@ const ROLE_HOME_REDIRECT: Record<number, string[]> = {
 })
 export class AuthService {
 
-  constructor(private mockDb: MockDbService) { }
+  constructor(private httpClient: HttpClient) { }
 
   login(login: string, password: string): Observable<ResponseHttpLogin | null> {
-    return this.mockDb.query((db: MockDbInterface) => {
-      const user: UserInterface | undefined = db.users.find((u: UserInterface) =>
-        u.login !== '' && u.login === login.trim() && u.password === password && u.inactive === 0 && u.role_id !== 6
-      );
-      if (user === undefined) {
-        return null;
-      }
-      return {
-        user: {id: user.id, name: user.name, login: user.login, role_id: user.role_id},
-        token: btoa(`${user.id}:${Date.now()}`)
-      } as ResponseHttpLogin;
-    }).pipe(
-      map((data: ResponseHttpLogin | null) => {
-        if (data !== null) {
-          this.setUserId(data.user.id);
-          this.setUser(data.user.name);
-          this.setToken(data.token);
-          this.setUserType(data.user.role_id);
+    return this.httpClient.post<ApiDataResponseInterface<ResponseHttpLogin>>(`${globals.api_url}/api/login`, {login: login.trim(), password}).pipe(
+      map((res: ApiDataResponseInterface<ResponseHttpLogin>) => {
+        if (!res.success) {
+          return null;
         }
-        return data;
+        this.setUserId(res.data.user.id);
+        this.setUser(res.data.user.name);
+        this.setToken(res.data.token);
+        this.setUserType(res.data.user.role_id);
+        return res.data;
       })
     );
   }

@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnDestroy, Output, SimpleChanges} from '@angular/core';
-import {forkJoin, Subscription} from "rxjs";
+import {finalize, forkJoin, Subscription} from "rxjs";
 import {
   AttendanceInterface,
   AttendanceInterfaceRequest,
@@ -78,18 +78,17 @@ export class AttendanceCalendarComponent implements OnChanges, OnDestroy {
     if (this.studentId === null) {
       return;
     }
-    this.loading = true;
     this.sub$.unsubscribe();
+    this.loading = true;
     this.sub$ = forkJoin([
       this.attendanceService.getMonth(this.studentId, this.year, this.month),
       this.attendanceService.getHolidays()
-    ]).subscribe(([list, holidays]: [AttendanceListInterfaceRequest, HolidaysInterfaceRequest]) => {
+    ]).pipe(finalize(() => this.loading = false)).subscribe(([list, holidays]: [AttendanceListInterfaceRequest, HolidaysInterfaceRequest]) => {
       this.holidays = holidays.data;
       this.records = {};
       list.data.forEach((a: AttendanceInterface) => this.records[a.date] = a);
       this.weeks = this.dateHelper.calendarWeeks(this.year, this.month, this.holidays);
       this.countStats();
-      this.loading = false;
     });
   }
 
@@ -155,8 +154,8 @@ export class AttendanceCalendarComponent implements OnChanges, OnDestroy {
     }
     this.modalPending = true;
     this.attendanceService.mark(this.studentId, this.modalDay.date, status, this.modalNote.trim())
+      .pipe(finalize(() => this.modalPending = false))
       .subscribe((res: AttendanceInterfaceRequest) => {
-        this.modalPending = false;
         this.mainService.showToast(res.message);
         if (status !== 'absent_no_reason') {
           this.modal = false;

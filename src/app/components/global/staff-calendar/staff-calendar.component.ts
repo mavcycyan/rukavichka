@@ -1,4 +1,5 @@
 import {ChangeDetectionStrategy, Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
+import {finalize} from "rxjs";
 import {CalendarDayInterface, HolidayInterface, HolidaysInterfaceRequest} from "../../../models/attendance/attendance.interface";
 import {StaffAbsenceInterface, StaffAbsenceType} from "../../../models/staff/staff.interface";
 import {ApiResponseInterface} from "../../../models/api/api-response.interface";
@@ -113,8 +114,7 @@ export class StaffCalendarComponent implements OnInit, OnChanges {
     }
     this.modalPending = true;
     this.modalError = '';
-    this.staffService.setAbsence(this.userId, this.modalDay.date, type).subscribe((res: ApiResponseInterface) => {
-      this.modalPending = false;
+    this.staffService.setAbsence(this.userId, this.modalDay.date, type).pipe(finalize(() => this.modalPending = false)).subscribe((res: ApiResponseInterface) => {
       if (!res.success) {
         this.modalError = res.message;
         return;

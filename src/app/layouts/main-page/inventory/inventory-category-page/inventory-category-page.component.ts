@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute, Params, Router} from "@angular/router";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
-import {forkJoin, Subscription} from "rxjs";
+import {finalize, forkJoin, Subscription} from "rxjs";
 import {
   InventoryCategoryInterface,
   InventoryCategoryInterfaceRequest,
@@ -83,7 +83,7 @@ export class InventoryCategoryPageComponent implements OnInit, OnDestroy {
 
   changeCondition(item: InventoryItemInterface, condition: InventoryCondition): void {
     this.inventoryService.saveItem({condition}, item.id).subscribe((res: InventoryItemInterfaceRequest) => {
-      this.mainService.showToast(`${item.number}: стан змінено`);
+      this.mainService.showToast(res.success ? `${item.number}: стан змінено` : res.message);
       this.dataLoad();
     });
   }
@@ -105,8 +105,8 @@ export class InventoryCategoryPageComponent implements OnInit, OnDestroy {
     }
     this.modalPending = true;
     this.inventoryService.saveItem({...this.form.value, category_id: this.id}, this.editId)
+      .pipe(finalize(() => this.modalPending = false))
       .subscribe((res: InventoryItemInterfaceRequest) => {
-        this.modalPending = false;
         this.modal = false;
         this.mainService.showToast(res.message);
         this.dataLoad();

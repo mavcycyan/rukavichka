@@ -5,9 +5,6 @@
         <h1>Вітаю, {{ name }}!</h1>
         <div class="text-muted">Сьогодні {{ today | date:'dd.MM.yyyy' }}, {{ dateHelper.weekdays[todayWeekday - 1] | lowercase }}</div>
       </div>
-      @if (isMock) {
-        <button type="button" class="btn btn-light btn-sm" (click)="resetData()">↺ Скинути тестові дані</button>
-      }
     </div>
 
     @for (r of needRenewal; track r.user.id) {

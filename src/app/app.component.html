@@ -1,1 +1,4 @@
 <router-outlet></router-outlet>
+@if (toast) {
+  <div class="app-toast" animate.enter="fade-in" animate.leave="fade-out">{{ toast }}</div>
+}

@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
-import {forkJoin} from "rxjs";
+import {finalize, forkJoin} from "rxjs";
 import {GroupInterface, GroupInterfaceRequest, GroupsInterfaceRequest} from "../../../models/groups/group.interface";
 import {UserInterface, UsersInterfaceRequest} from "../../../models/auth/user.interface";
 import {GroupsService} from "../../../services/groups/groups.service";
@@ -69,10 +69,14 @@ export class GroupsPageComponent implements OnInit {
       this.error = 'Вкажіть назву групи';
       return;
     }
+    this.error = '';
     this.modalPending = true;
     const request$ = (this.editId === null) ? this.groupsService.save(this.edit) : this.groupsService.update(this.editId, this.edit);
-    request$.subscribe((res: GroupInterfaceRequest) => {
-      this.modalPending = false;
+    request$.pipe(finalize(() => this.modalPending = false)).subscribe((res: GroupInterfaceRequest) => {
+      if (!res.success) {
+        this.error = res.message;
+        return;
+      }
       this.modal = false;
       this.mainService.showToast(res.message);
       this.dataLoad();

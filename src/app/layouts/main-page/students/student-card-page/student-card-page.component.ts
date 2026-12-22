@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute, Params} from "@angular/router";
-import {forkJoin, Subscription} from "rxjs";
+import {finalize, forkJoin, Subscription} from "rxjs";
 import {UserInterface, UserInterfaceRequest} from "../../../../models/auth/user.interface";
 import {GroupInterface, GroupsInterfaceRequest} from "../../../../models/groups/group.interface";
 import {UserService} from "../../../../services/auth/user.service";
@@ -65,8 +65,11 @@ export class StudentCardPageComponent implements OnInit, OnDestroy {
       return;
     }
     this.notesPending = true;
-    this.userService.updateTrainerNotes(this.student.id, this.notes.trim()).subscribe((res: UserInterfaceRequest) => {
-      this.notesPending = false;
+    this.userService.updateTrainerNotes(this.student.id, this.notes.trim()).pipe(finalize(() => this.notesPending = false)).subscribe((res: UserInterfaceRequest) => {
+      if (!res.success) {
+        this.mainService.showToast(res.message);
+        return;
+      }
       this.notesSaved = this.notes;
       this.mainService.showToast('Примітки збережено');
     });

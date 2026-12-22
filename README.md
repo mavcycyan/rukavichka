@@ -2,9 +2,11 @@
 
 Система обліку внутрішніх процесів спортивного клубу з боксу «Рукавичка»: учні та групи, оплати, відвідування, персонал і зарплати, інвентар.
 
-Фронтенд на **Angular 22** (модульний підхід: `NgModule`, `standalone: false`). Поки бекенду немає, усі дані беруться з тестових JSON (`public/assets/data`) і зберігаються в `localStorage`. Бекенд на NestJS буде наступним етапом.
+Фронтенд на **Angular 22** (модульний підхід: `NgModule`, `standalone: false`). Дані віддає API на NestJS (окремий репозиторій `rukavichka-api`).
 
 ## Запуск
+
+Спершу запустіть API (`pnpm start:dev` у `rukavichka-api`, порт 5000), у його `CORS_ORIGINS` має бути `http://localhost:4200`.
 
 ```bash
 npm install
@@ -23,7 +25,7 @@ npm run build      # production-збірка в dist/
 | Бухгалтер | `buh` | `buh123` |
 | Учень | `student` | `student123` |
 
-На головній сторінці директора є кнопка «Скинути тестові дані» — повертає JSON до початкового стану.
+Акаунти створює сид API (`pnpm seed`). Список на сторінці входу вмикає `show_demo_accounts` у `src/globals/`; у production його вимкнено.
 
 ## Ролі та можливості
 
@@ -50,24 +52,25 @@ npm run build      # production-збірка в dist/
 
 ```
 src/
-  globals/                     налаштування (api_url, use_mock)
+  globals/                     налаштування (api_url, show_demo_accounts)
   variables.scss, styles.scss  змінні та спільні стилі
   app/
     app.module.ts, app-routing.module.ts
     guards/                    AuthGuard, PermissionsGuard (доступ за роллю)
-    interceptors/              AuthInterceptor (Bearer-токен для майбутнього API)
+    interceptors/              AuthInterceptor (Bearer-токен, помилки API)
     models/                    інтерфейси сутностей і відповідей API
     services/
-      mock/mock-db.service.ts  тимчасова «БД»: JSON + localStorage
       auth/ groups/ payments/ attendance/ staff/ inventory/ helper/ main/
     pipes/                     rolename, condition, absence, money
     components/global/         таблиця, календар відвідувань, графік персоналу, картка учня
     layouts/                   сторінки (main-page/*, edit-page/*, auth-page)
-public/assets/data/            тестові дані
 ```
 
-## Перехід на бекенд
+## Робота з API
 
-Компоненти працюють лише через сервіси, а сервіси повертають `Observable` у форматі `{success, message, data}`. Для підключення NestJS API достатньо замінити в сервісах виклики `mockDb.query/mutate` на `httpClient` з `globals.api_url` — компоненти змін не потребують.
+Компоненти працюють лише через сервіси, а сервіси повертають `Observable` у форматі `{success, message, data}`. Адреса API — `api_url` у `src/globals/`.
+
+- Очікувані відмови приходять з HTTP 200 і `success: false`, їх обробляють компоненти.
+- Помилки HTTP обробляє `AuthInterceptor`: показує повідомлення, вимикає прелоадер, на 401 виходить на `/login`.
 
 > У проєкті Angular 22 компоненти за замовчуванням `OnPush`, тому для звичного підходу з мутабельними полями в кожному компоненті явно вказано `ChangeDetectionStrategy.Eager`.

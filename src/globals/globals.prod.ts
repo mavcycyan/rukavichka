@@ -1,6 +1,5 @@
 export const globals = {
   production: true,
-  use_mock: true,
-  mock_delay: 250,
+  show_demo_accounts: false,
   api_url: 'https://api.rukavichka.com.ua'
 };

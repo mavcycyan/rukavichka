@@ -1,4 +1,6 @@
-import {ChangeDetectionStrategy, Component} from '@angular/core';
+import {ChangeDetectionStrategy, Component, OnDestroy, OnInit} from '@angular/core';
+import {Subscription} from "rxjs";
+import {MainService} from "./services/main/main.service";
 
 @Component({
   selector: 'app-root',
@@ -7,6 +9,22 @@ import {ChangeDetectionStrategy, Component} from '@angular/core';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
+export class AppComponent implements OnInit, OnDestroy {
   title: string = 'rukavichka';
+  toast: string = '';
+
+  private subToast: Subscription = new Subscription();
+
+  constructor(private mainService: MainService) {
+  }
+
+  ngOnInit(): void {
+    this.subToast = this.mainService.getToastObservable().subscribe((message: string) => {
+      this.toast = message;
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.subToast.unsubscribe();
+  }
 }

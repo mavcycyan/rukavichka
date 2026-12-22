@@ -58,6 +58,10 @@ export class UsersCardPageComponent implements OnInit, OnDestroy {
       return;
     }
     this.userService.setActivity(this.user.id, inactive).subscribe((res: UserInterfaceRequest) => {
+      if (!res.success) {
+        this.mainService.showToast(res.message);
+        return;
+      }
       this.mainService.showToast(inactive ? 'Користувача деактивовано' : 'Користувача активовано');
       this.dataLoad(res.data.id);
     });

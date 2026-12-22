@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute, Params} from "@angular/router";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
-import {forkJoin, Subscription} from "rxjs";
+import {finalize, forkJoin, Subscription} from "rxjs";
 import {RoleId, UserInterface, UserInterfaceRequest} from "../../../models/auth/user.interface";
 import {GroupInterface, GroupsInterfaceRequest} from "../../../models/groups/group.interface";
 import {UserSavePayload, UserService} from "../../../services/auth/user.service";
@@ -90,7 +90,7 @@ export class EditUserPageComponent implements OnInit, OnDestroy {
   }
 
   get roleId(): RoleId {
-    return Number(this.form.value.role_id) as RoleId;
+    return Number(this.form.controls['role_id'].value) as RoleId;
   }
 
   get isStudent(): boolean {
@@ -180,8 +180,7 @@ export class EditUserPageComponent implements OnInit, OnDestroy {
 
     this.pending = true;
     const request$ = (this.id === null) ? this.userService.save(payload) : this.userService.update(this.id, payload);
-    request$.subscribe((res: UserInterfaceRequest) => {
-      this.pending = false;
+    request$.pipe(finalize(() => this.pending = false)).subscribe((res: UserInterfaceRequest) => {
       if (!res.success) {
         this.error = res.message;
         return;

@@ -22,7 +22,6 @@ interface MenuItemInterface {
 })
 export class MainPageComponent implements OnInit, OnDestroy {
   preloader: boolean = false;
-  toast: string = '';
   name: string = '';
   userType: RoleId | null = null;
   mobMenuState: boolean = false;
@@ -39,7 +38,6 @@ export class MainPageComponent implements OnInit, OnDestroy {
   ];
 
   private subPreloader!: Subscription;
-  private subToast!: Subscription;
 
   constructor(private authService: AuthService,
               private router: Router,
@@ -53,9 +51,6 @@ export class MainPageComponent implements OnInit, OnDestroy {
     this.subPreloader = this.mainService.getPreloaderStateObservable().subscribe((state: boolean) => {
       this.preloader = state;
       this.cdr.detectChanges();
-    });
-    this.subToast = this.mainService.getToastObservable().subscribe((message: string) => {
-      this.toast = message;
     });
   }
 
@@ -74,6 +69,5 @@ export class MainPageComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subPreloader?.unsubscribe();
-    this.subToast?.unsubscribe();
   }
 }

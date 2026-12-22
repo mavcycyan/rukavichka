@@ -1,0 +1,14 @@
+@use 'variables' as *;
+
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  background: $color_main;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 25px;
+  z-index: 200;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}

@@ -1,4 +1,5 @@
 import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
+import {finalize} from "rxjs";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {
   InventoryCategoriesInterfaceRequest,
@@ -71,8 +72,7 @@ export class InventoryPageComponent implements OnInit {
       return;
     }
     this.modalPending = true;
-    this.inventoryService.saveCategory(this.form.value).subscribe((res: InventoryCategoryInterfaceRequest) => {
-      this.modalPending = false;
+    this.inventoryService.saveCategory(this.form.value).pipe(finalize(() => this.modalPending = false)).subscribe((res: InventoryCategoryInterfaceRequest) => {
       this.modal = false;
       this.mainService.showToast(res.message);
       this.dataLoad();

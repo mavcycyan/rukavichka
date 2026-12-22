@@ -12,9 +12,7 @@ import {PaymentsService} from "../../../services/payments/payments.service";
 import {StaffService} from "../../../services/staff/staff.service";
 import {InventoryService} from "../../../services/inventory/inventory.service";
 import {MainService} from "../../../services/main/main.service";
-import {MockDbService} from "../../../services/mock/mock-db.service";
 import {DateHelperService} from "../../../services/helper/date-helper.service";
-import {globals} from "../../../../globals/globals";
 
 @Component({
   selector: 'app-home-page',
@@ -28,7 +26,6 @@ export class HomePageComponent implements OnInit {
   name: string = '';
   today: string;
   todayWeekday: number;
-  isMock: boolean = globals.use_mock;
   loaded: boolean = false;
 
   groups: GroupInterface[] = [];
@@ -47,7 +44,6 @@ export class HomePageComponent implements OnInit {
               private staffService: StaffService,
               private inventoryService: InventoryService,
               private mainService: MainService,
-              private mockDb: MockDbService,
               public dateHelper: DateHelperService) {
     this.today = this.dateHelper.today();
     const day: number = new Date().getDay();
@@ -149,16 +145,5 @@ export class HomePageComponent implements OnInit {
 
   get myDebt(): number {
     return this.myPayments.filter(c => c.state === 'red' || c.state === 'yellow').reduce((s, c) => s + c.required - c.paid, 0);
-  }
-
-  resetData(): void {
-    if (!confirm('Повернути всі тестові дані до початкового стану? Усі зміни буде втрачено.')) {
-      return;
-    }
-    this.mainService.setPreloaderState(true);
-    this.mockDb.reset().subscribe(() => {
-      this.mainService.showToast('Тестові дані відновлено');
-      this.loadManager();
-    });
   }
 }

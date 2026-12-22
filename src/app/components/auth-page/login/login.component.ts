@@ -18,7 +18,7 @@ export class LoginComponent implements OnDestroy {
 
   isSubmitted: boolean = false;
   error: string = '';
-  showDemo: boolean = globals.use_mock;
+  showDemo: boolean = globals.show_demo_accounts;
 
   demoAccounts: Array<{login: string, password: string, role: string}> = [
     {login: 'admin', password: 'admin123', role: 'Супер-адмін'},

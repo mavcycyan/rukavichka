@@ -1,5 +1,5 @@
 import {ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {forkJoin, Subscription} from "rxjs";
+import {finalize, forkJoin, Subscription} from "rxjs";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {
   PaymentCellInterface,
@@ -137,8 +137,7 @@ export class StudentsPaymentsComponent implements OnInit, OnDestroy {
       month: this.payCell.month,
       paid: Number(this.form.value.paid),
       required: Number(this.form.value.required)
-    }).subscribe((res: PaymentInterfaceRequest) => {
-      this.payModalPending = false;
+    }).pipe(finalize(() => this.payModalPending = false)).subscribe((res: PaymentInterfaceRequest) => {
       this.payModal = false;
       this.mainService.showToast(res.message);
       this.dataLoad();

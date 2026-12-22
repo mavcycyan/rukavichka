@@ -1,5 +1,6 @@
-import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute} from "@angular/router";
+import {Subscription} from "rxjs";
 import {UserInterface, UsersInterfaceRequest} from "../../../models/auth/user.interface";
 import {GroupInterface, GroupsInterfaceRequest} from "../../../models/groups/group.interface";
 import {UserService} from "../../../services/auth/user.service";
@@ -14,7 +15,7 @@ import {TableColumnInterface} from "../../../components/global/table/table.compo
   templateUrl: './users-page.component.html',
   styleUrls: ['./users-page.component.scss']
 })
-export class UsersPageComponent implements OnInit {
+export class UsersPageComponent implements OnInit, OnDestroy {
   list: Array<UserInterface & {group_name: string}> = [];
   groups: GroupInterface[] = [];
   tblColumns: TableColumnInterface[] = [
@@ -36,6 +37,8 @@ export class UsersPageComponent implements OnInit {
   groupId: number | null = null;
   search: string = '';
   withInactive: boolean = false;
+
+  private sub$: Subscription = new Subscription();
 
   constructor(private route: ActivatedRoute,
               private usersService: UserService,
@@ -61,7 +64,8 @@ export class UsersPageComponent implements OnInit {
   }
 
   getList(): void {
-    this.usersService.getList({
+    this.sub$.unsubscribe();
+    this.sub$ = this.usersService.getList({
       role_ids: this.roleTabs[this.activeTab].roles,
       group_id: this.groupId,
       search: this.search,
@@ -74,5 +78,9 @@ export class UsersPageComponent implements OnInit {
       }));
       this.mainService.setPreloaderState(false);
     });
+  }
+
+  ngOnDestroy(): void {
+    this.sub$.unsubscribe();
   }
 }
