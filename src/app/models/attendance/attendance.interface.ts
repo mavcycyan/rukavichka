@@ -26,4 +26,5 @@ export interface CalendarDayInterface {
 
 export type AttendanceListInterfaceRequest = ApiDataResponseInterface<AttendanceInterface[]>;
 export type AttendanceInterfaceRequest = ApiDataResponseInterface<AttendanceInterface | null>;
+export type HolidayInterfaceRequest = ApiDataResponseInterface<HolidayInterface>;
 export type HolidaysInterfaceRequest = ApiDataResponseInterface<HolidayInterface[]>;

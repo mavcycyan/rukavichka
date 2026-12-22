@@ -1,0 +1,53 @@
+@use 'variables' as *;
+
+.hol-hint {
+  margin-bottom: 20px;
+}
+
+.hol-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  &-wrap {
+    overflow: auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(29, 36, 51, .08);
+    margin-bottom: 60px;
+  }
+  th, td {
+    padding: 10px 15px;
+    text-align: left;
+    border-bottom: 1px solid $color_bg;
+    white-space: nowrap;
+  }
+  th {
+    background: $color_main;
+    color: #fff;
+    font-weight: 600;
+  }
+  .past td {
+    color: $color_muted;
+  }
+  td.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  &-name {
+    width: 100%;
+    white-space: normal !important;
+  }
+  &-actions button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    &:hover:not(:disabled) {
+      background: $color_bg;
+    }
+    &:disabled {
+      opacity: .45;
+    }
+  }
+}

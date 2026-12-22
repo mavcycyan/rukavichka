@@ -8,8 +8,8 @@ import {ApiDataResponseInterface} from "../../models/api/api-response.interface"
 import {globals} from "../../../globals/globals";
 
 const ROLE_SECTIONS: Record<number, string[]> = {
-  1: ['users', 'groups', 'students', 'calculations', 'inventory', 'edit'],
-  2: ['users', 'groups', 'students', 'calculations', 'inventory', 'edit'],
+  1: ['users', 'groups', 'students', 'calculations', 'inventory', 'holidays', 'edit'],
+  2: ['users', 'groups', 'students', 'calculations', 'inventory', 'holidays', 'edit'],
   3: ['students'],
   4: [],
   5: ['calculations']

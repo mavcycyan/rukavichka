@@ -34,7 +34,8 @@ export class MainPageComponent implements OnInit, OnDestroy {
     {link: ['students'], text: 'Учні', icon: '🥊', roles: [1, 2, 3]},
     {link: ['calculations', 'students'], text: 'Оплати учнів', icon: '💳', roles: [1, 2, 5]},
     {link: ['calculations', 'staff'], text: 'Персонал і зарплати', icon: '📋', roles: [1, 2, 5]},
-    {link: ['inventory'], text: 'Інвентар', icon: '🎒', roles: [1, 2]}
+    {link: ['inventory'], text: 'Інвентар', icon: '🎒', roles: [1, 2]},
+    {link: ['holidays'], text: 'Свята', icon: '📅', roles: [1, 2]}
   ];
 
   private subPreloader!: Subscription;

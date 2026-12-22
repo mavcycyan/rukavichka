@@ -1,0 +1,76 @@
+<div class="main-page-wrap-in">
+  <div class="page-top">
+    <h1>Свята</h1>
+    <div class="page-top-tools">
+      <div class="switcher">
+        <button type="button" title="Попередній рік" (click)="changeYear(-1)">&#8249;</button>
+        <div class="switcher-val">{{ selectedYear }} рік</div>
+        <button type="button" title="Наступний рік" (click)="changeYear(1)">&#8250;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-muted hol-hint">У ці дні немає тренувань і роботи. Свята в будні зменшують кількість робочих днів місяця, за якою рахується вирахування за відгули.</div>
+
+  @if (loaded) {
+    <div class="hol-tbl-wrap">
+      <table class="hol-tbl">
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>День</th>
+            <th>Назва</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (h of yearHolidays; track h.date) {
+            <tr [class.past]="isPast(h.date)">
+              <td>{{ h.date | date:'dd.MM.yyyy' }}</td>
+              <td><span class="badge" [class.badge-red]="dateHelper.weekday(h.date) > 5">{{ dateHelper.weekdays[dateHelper.weekday(h.date) - 1] }}</span></td>
+              <td class="hol-tbl-name"><b>{{ h.name }}</b></td>
+              <td class="hol-tbl-actions">
+                <button type="button" title="Видалити" [disabled]="removing !== null" (click)="remove(h)">🗑</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4" class="empty-state">На {{ selectedYear }} рік свят ще не додано</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <div class="main-page-btn">
+    <button type="button" (click)="openModal()">+ Додати свято</button>
+  </div>
+</div>
+
+@if (modal) {
+  <div class="modal" animate.enter="fade-in" animate.leave="fade-out">
+    <div class="modal-overlay" (click)="modal = false"></div>
+    <div class="modal-wrap">
+      <button type="button" class="modal-close" (click)="modal = false">&times;</button>
+      <div class="modal-ttl">Нове свято</div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-col">
+          <label class="form-label" for="hol-date">Дата</label>
+          <input id="hol-date" type="date" min="2000-01-01" max="2099-12-31" class="form-control" formControlName="date" [class.invalid]="invalid('date')">
+          @if (form.value.date && isPast(form.value.date)) {
+            <div class="form-hint">Дата вже минула: зарплата за той місяць може перерахуватися</div>
+          }
+        </div>
+        <div class="form-col">
+          <label class="form-label" for="hol-name">Назва</label>
+          <input id="hol-name" class="form-control" maxlength="255" formControlName="name" placeholder="Наприклад: День Незалежності" [class.invalid]="invalid('name')">
+        </div>
+        @if (error) {
+          <div class="form-error">{{ error }}</div>
+        }
+        <div class="form-btns">
+          <button type="submit" class="btn btn-primary" [disabled]="modalPending">Додати</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

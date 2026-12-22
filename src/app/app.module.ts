@@ -22,6 +22,7 @@ import {StaffSalariesComponent} from './layouts/main-page/calculations/staff-sal
 import {StaffCardPageComponent} from './layouts/main-page/calculations/staff-card-page/staff-card-page.component';
 import {InventoryPageComponent} from './layouts/main-page/inventory/inventory-page/inventory-page.component';
 import {InventoryCategoryPageComponent} from './layouts/main-page/inventory/inventory-category-page/inventory-category-page.component';
+import {HolidaysPageComponent} from './layouts/main-page/holidays-page/holidays-page.component';
 import {EditUserPageComponent} from './layouts/edit-page/edit-user-page/edit-user-page.component';
 
 import {LoginComponent} from './components/auth-page/login/login.component';
@@ -53,6 +54,7 @@ registerLocaleData(localeUk);
     StaffCardPageComponent,
     InventoryPageComponent,
     InventoryCategoryPageComponent,
+    HolidaysPageComponent,
     EditUserPageComponent,
     LoginComponent,
     TableComponent,

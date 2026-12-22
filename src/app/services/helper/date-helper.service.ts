@@ -38,6 +38,12 @@ export class DateHelperService {
     return this.toIso(new Date());
   }
 
+  weekday(isoDate: string): number {
+    const [y, m, d] = isoDate.split('-').map((v: string) => parseInt(v, 10));
+    const day: number = new Date(y, m - 1, d).getDay();
+    return (day === 0) ? 7 : day;
+  }
+
   ymKey(year: number, month: number): string {
     return `${year}-${String(month).padStart(2, '0')}`;
   }

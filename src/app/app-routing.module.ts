@@ -19,6 +19,7 @@ import {InventoryPageComponent} from "./layouts/main-page/inventory/inventory-pa
 import {
   InventoryCategoryPageComponent
 } from "./layouts/main-page/inventory/inventory-category-page/inventory-category-page.component";
+import {HolidaysPageComponent} from "./layouts/main-page/holidays-page/holidays-page.component";
 import {EditUserPageComponent} from "./layouts/edit-page/edit-user-page/edit-user-page.component";
 
 const routes: Routes = [
@@ -40,6 +41,7 @@ const routes: Routes = [
       },
       {path: 'inventory', component: InventoryPageComponent, canActivate: [PermissionsGuard]},
       {path: 'inventory/:id', component: InventoryCategoryPageComponent, canActivate: [PermissionsGuard]},
+      {path: 'holidays', component: HolidaysPageComponent, canActivate: [PermissionsGuard]},
       {
         path: 'edit', children: [
           {path: 'user', component: EditUserPageComponent, canActivate: [PermissionsGuard]},
