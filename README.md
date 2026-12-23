@@ -1,79 +1,79 @@
-# Рукавичка — CRM боксерського клубу
+# Rukavichka — boxing club CRM
 
-Система обліку внутрішніх процесів спортивного клубу з боксу «Рукавичка»: учні та групи, оплати, відвідування, персонал і зарплати, інвентар.
+A system for managing the internal processes of the "Rukavichka" boxing club: students and groups, payments, attendance, staff and salaries, inventory.
 
-Фронтенд на **Angular 22** (модульний підхід: `NgModule`, `standalone: false`). Дані віддає API на NestJS (окремий репозиторій `rukavichka-api`).
+The front end is built with **Angular 22** (module-based approach: `NgModule`, `standalone: false`). Data comes from a NestJS API (separate repository, `rukavichka-api`).
 
-## Запуск
+## Getting started
 
-Спершу запустіть API (`pnpm start:dev` у `rukavichka-api`, порт 5000), у його `CORS_ORIGINS` має бути `http://localhost:4200`.
+Start the API first (`pnpm start:dev` in `rukavichka-api`, port 5000); its `CORS_ORIGINS` must include `http://localhost:4200`.
 
 ```bash
 npm install
 npm start          # http://localhost:4200
-npm run build      # production-збірка в dist/
+npm run build      # production build in dist/
 ```
 
-### Тестові акаунти
+### Test accounts
 
-| Роль | Логін | Пароль |
+| Role | Login | Password |
 |---|---|---|
-| Супер-адміністратор | `admin` | `admin123` |
-| Директор | `director` | `director123` |
-| Тренер (юніори, старша група) | `trainer1` | `trainer123` |
-| Тренер (підлітки, старша група) | `trainer2` | `trainer123` |
-| Бухгалтер | `buh` | `buh123` |
-| Учень | `student` | `student123` |
+| Super administrator | `admin` | `admin123` |
+| Director | `director` | `director123` |
+| Trainer (juniors, senior group) | `trainer1` | `trainer123` |
+| Trainer (teenagers, senior group) | `trainer2` | `trainer123` |
+| Accountant | `buh` | `buh123` |
+| Student | `student` | `student123` |
 
-Акаунти створює сид API (`pnpm seed`).
+The accounts are created by the API seed (`pnpm seed`).
 
-> **Швидкий вхід лише для демонстрації.** На сторінці входу є список тестових акаунтів: клік по рядку підставляє логін і пароль у форму. У реальному застосунку для замовника такої можливості не передбачено: користувачі входять лише за власним логіном і паролем, які видає директор. Список вмикає `show_demo_accounts` у `src/globals/`, у production-збірці його вимкнено.
+> **Quick login is for demonstration only.** The login page has a list of test accounts: clicking a row fills the login and password into the form. The real application for the client does not include this feature: users sign in only with their own login and password, issued by the director. The list is enabled by `show_demo_accounts` in `src/globals/` and is turned off in the production build.
 
-## Ролі та можливості
+## Roles and features
 
-**Супер-адміністратор, директор** — усе, що нижче, плюс:
-- реєстрація користувачів (вхід лише за логіном і паролем, самостійної реєстрації немає; супер-адміна може створити лише супер-адмін);
-- групи: юніори, підлітки, старша група, персонал (розклад, тренери, абонплата);
-- **інвентар**: картки категорій з кількістю та станом, у категорії — таблиця одиниць (назва, номер, виробник, стан). Стани: новий / задовільний / потребує обслуговування / потребує заміни (зелений / жовтий / помаранчевий / червоний).
-- **свята**: список за рік, додавання й видалення; впливають на календарі та кількість робочих днів.
+**Super administrator, director** — everything below, plus:
+- user registration (sign-in is by login and password only, there is no self-registration; only a super administrator can create another super administrator);
+- groups: juniors, teenagers, senior group, staff (schedule, trainers, monthly fee);
+- **inventory**: category cards with quantity and condition; inside a category, a table of items (name, number, manufacturer, condition). Conditions: new / satisfactory / needs maintenance / needs replacement (green / yellow / orange / red).
+- **holidays**: a yearly list, adding and removing; they affect the calendars and the number of working days.
 
-**Бухгалтер**
-- *Оплати учнів*: рядки — учні, колонки — місяці, перемикач року. У комірці `здано/потрібно` (наприклад `0/600`). Підсвічуються лише місяці, що вже настали (з урахуванням року: 12/2025 < 01/2026): 0 — червоний, частково — жовтий, повністю — зелений. Клік по комірці — модалка для введення суми. Клік по учню — його дані, група та календар «ходив / не ходив», свята блакитні.
-- *Персонал і зарплати*: таблиця по місяцях `фактична / очікувана`. Картка співробітника: дані, посада, дата початку роботи, графік (тільки відгул за свій рахунок, лікарняний, відпустка), помісячна зарплата.
-  - Відгули за свій рахунок вираховуються з фактичної зарплати (пропорційно робочим дням місяця).
-  - Лікарняні та відпускні мають річний ліміт і залишок. Коли минає черговий рік роботи, а залишки не оновлено — велике попередження «Оновити лікарняні та відпускні».
-  - Зарплата за минулі місяці зафіксована. Поточний і наступні місяці беруться з поля «Зарплата»: підвищення в лютому діє з лютого і далі, попередні місяці лишаються зі старою сумою (історія змін — `salary_history`).
+**Accountant**
+- *Student payments*: rows are students, columns are months, with a year switcher. Each cell shows `paid/due` (for example, `0/600`). Only months that have already begun are highlighted (taking the year into account: 12/2025 < 01/2026): 0 — red, partial — yellow, full — green. Clicking a cell opens a modal for entering the amount. Clicking a student shows their details, group and an "attended / did not attend" calendar, with holidays in light blue.
+- *Staff and salaries*: a table by month, `actual / expected`. Employee card: details, position, employment start date, schedule (only unpaid leave, sick leave and vacation), monthly salary.
+  - Unpaid leave is deducted from the actual salary (in proportion to the working days of the month).
+  - Sick leave and vacation have a yearly limit and a remaining balance. When another year of employment ends and the balances have not been renewed, a large warning appears: "Renew sick leave and vacation".
+  - Salaries for past months are fixed. The current and following months use the "Salary" field: a raise in February applies from February onwards, while earlier months keep the old amount (change history — `salary_history`).
 
-**Тренер**
-- список учнів своїх груп;
-- картка учня: дані, група, примітки тренера (вади, слабкі місця, нюанси щодо здоров'я, над чим працювати);
-- календар відвідувань на місяць: модалка «був / відсутній / відсутній без причини» + примітка (наприклад, довгоочікуване досягнення). Кольори: зелений / сірий / червоний. Пропуск без причини підказує телефон батьків.
+**Trainer**
+- a list of students in their own groups;
+- student card: details, group, trainer's notes (flaws, weak points, health considerations, what to work on);
+- monthly attendance calendar: a modal with "present / absent / absent without a reason" + a note (for example, a long-awaited achievement). Colors: green / gray / red. An absence without a reason brings up the parents' phone number.
 
-**Учень** — особистий кабінет: свої дані, відвідування, оплати за рік.
+**Student** — personal account: their own details, attendance, payments for the year.
 
-## Структура
+## Structure
 
 ```
 src/
-  globals/                     налаштування (api_url, show_demo_accounts)
-  variables.scss, styles.scss  змінні та спільні стилі
+  globals/                     settings (api_url, show_demo_accounts)
+  variables.scss, styles.scss  variables and shared styles
   app/
     app.module.ts, app-routing.module.ts
-    guards/                    AuthGuard, PermissionsGuard (доступ за роллю)
-    interceptors/              AuthInterceptor (Bearer-токен, помилки API)
-    models/                    інтерфейси сутностей і відповідей API
+    guards/                    AuthGuard, PermissionsGuard (role-based access)
+    interceptors/              AuthInterceptor (Bearer token, API errors)
+    models/                    interfaces of entities and API responses
     services/
       auth/ groups/ payments/ attendance/ staff/ inventory/ helper/ main/
     pipes/                     rolename, condition, absence, money
-    components/global/         таблиця, календар відвідувань, графік персоналу, картка учня
-    layouts/                   сторінки (main-page/*, edit-page/*, auth-page)
+    components/global/         table, attendance calendar, staff schedule, student card
+    layouts/                   pages (main-page/*, edit-page/*, auth-page)
 ```
 
-## Робота з API
+## Working with the API
 
-Компоненти працюють лише через сервіси, а сервіси повертають `Observable` у форматі `{success, message, data}`. Адреса API — `api_url` у `src/globals/`.
+Components work only through services, and services return an `Observable` in the format `{success, message, data}`. The API address is `api_url` in `src/globals/`.
 
-- Очікувані відмови приходять з HTTP 200 і `success: false`, їх обробляють компоненти.
-- Помилки HTTP обробляє `AuthInterceptor`: показує повідомлення, вимикає прелоадер, на 401 виходить на `/login`.
+- Expected refusals arrive with HTTP 200 and `success: false`; components handle them.
+- HTTP errors are handled by `AuthInterceptor`: it shows a message, hides the preloader, and on 401 logs out to `/login`.
 
-> У проєкті Angular 22 компоненти за замовчуванням `OnPush`, тому для звичного підходу з мутабельними полями в кожному компоненті явно вказано `ChangeDetectionStrategy.Eager`.
+> In Angular 22 components are `OnPush` by default, so every component explicitly sets `ChangeDetectionStrategy.Eager` to allow the familiar approach with mutable fields.
