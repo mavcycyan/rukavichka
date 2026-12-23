@@ -4,6 +4,8 @@ A system for managing the internal processes of the "Rukavichka" boxing club: st
 
 The front end is built with **Angular 22** (module-based approach: `NgModule`, `standalone: false`). Data comes from a NestJS API (separate repository, `rukavichka-api`).
 
+**Live demo:** https://rukavichka.onrender.com (sign in with any of the [test accounts](#test-accounts)). The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
+
 ## Getting started
 
 Start the API first (`pnpm start:dev` in `rukavichka-api`, port 5000); its `CORS_ORIGINS` must include `http://localhost:4200`.
