@@ -27,7 +27,7 @@ npm run build      # production build in dist/
 
 The accounts are created by the API seed (`pnpm seed`).
 
-> **Quick login is for demonstration only.** The login page has a list of test accounts: clicking a row fills the login and password into the form. The real application for the client does not include this feature: users sign in only with their own login and password, issued by the director. The list is enabled by `show_demo_accounts` in `src/globals/` and is turned off in the production build.
+> **Quick login.** This is a demo project, so the login page has a list of test accounts: clicking a row fills the login and password into the form. The list is controlled by `show_demo_accounts` in `src/globals/`.
 
 ## Roles and features
 
