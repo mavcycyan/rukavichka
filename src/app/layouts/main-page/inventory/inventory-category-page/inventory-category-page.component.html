@@ -4,7 +4,7 @@
   @if (category !== null) {
     <div class="page-top">
       <div class="invc-head">
-        <div class="invc-head-icon">{{ category.icon }}</div>
+        <div class="invc-head-icon"><app-category-icon [icon]="category.icon" /></div>
         <div>
           <h1>{{ category.name }}: {{ category.total }} шт.</h1>
           <div class="text-muted">{{ category.description }}</div>

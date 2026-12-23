@@ -30,6 +30,7 @@ import {TableComponent} from './components/global/table/table.component';
 import {AttendanceCalendarComponent} from './components/global/attendance-calendar/attendance-calendar.component';
 import {StaffCalendarComponent} from './components/global/staff-calendar/staff-calendar.component';
 import {StudentInfoComponent} from './components/global/student-info/student-info.component';
+import {CategoryIconComponent} from './components/global/category-icon/category-icon.component';
 
 import {RolenamePipe} from './pipes/rolename/rolename.pipe';
 import {ConditionPipe} from './pipes/condition/condition.pipe';
@@ -61,6 +62,7 @@ registerLocaleData(localeUk);
     AttendanceCalendarComponent,
     StaffCalendarComponent,
     StudentInfoComponent,
+    CategoryIconComponent,
     RolenamePipe,
     ConditionPipe,
     AbsencePipe,

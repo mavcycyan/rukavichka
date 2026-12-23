@@ -73,7 +73,7 @@
         <h2>Інвентар: потребує уваги</h2>
         @for (c of inventoryAlerts; track c.id) {
           <a class="home-row home-row-link" [routerLink]="['/', 'inventory', c.id]">
-            <span>{{ c.icon }} {{ c.name }}</span>
+            <span><app-category-icon [icon]="c.icon" /> {{ c.name }}</span>
             <span class="home-row-badges">
               @if (c.conditions?.replace) { <span class="badge st-red">заміна: {{ c.conditions?.replace }}</span> }
               @if (c.conditions?.service) { <span class="badge st-orange">обслуговування: {{ c.conditions?.service }}</span> }

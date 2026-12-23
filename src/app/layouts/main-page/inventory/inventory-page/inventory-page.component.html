@@ -20,7 +20,7 @@
     @for (cat of categories; track cat.id) {
       <a [routerLink]="[cat.id]" class="inv-card">
         <div class="inv-card-top">
-          <div class="inv-card-icon">{{ cat.icon }}</div>
+          <div class="inv-card-icon"><app-category-icon [icon]="cat.icon" /></div>
           <div class="inv-card-count">{{ cat.total }} <small>шт.</small></div>
         </div>
         <div class="inv-card-name">{{ cat.name }}</div>
@@ -65,7 +65,7 @@
           <label class="form-label">Іконка</label>
           <div class="inv-icons">
             @for (icon of icons; track icon) {
-              <button type="button" [class.active]="form.value.icon === icon" (click)="form.controls['icon'].setValue(icon)">{{ icon }}</button>
+              <button type="button" [class.active]="form.value.icon === icon" (click)="form.controls['icon'].setValue(icon)"><app-category-icon [icon]="icon" /></button>
             }
           </div>
         </div>
